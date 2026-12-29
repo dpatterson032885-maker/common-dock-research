@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#040814">
+<title>Riftburn · Project963 Arcade</title>
+<link rel="preload" as="image" href="cover.webp">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="arc.css">
+<script src="/visits.js" defer></script>
+</head><body>
+<main id="app" data-view="home">
+ <div class="cover"></div><div class="tint"></div><div id="dust"></div>
+ <div id="stage" hidden>
+  <canvas id="frame" width="1280" height="720" aria-label="Riftburn. Fly to the right. Keep the white core clear of enemy fire."></canvas>
+  <button id="pause" aria-label="Pause flight" data-act="pause"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button>
+  <div id="pad"><button id="swap">Swap</button><button id="slow">Focus</button><button id="bomb">Nova</button></div>
+  <div id="turn">Turn sideways for a wider view</div>
+ </div>
+ <div id="menu"><nav id="tools"></nav><section id="panel"></section></div>
+ <div id="toast" aria-live="polite" hidden></div>
+</main>
+<script src="flight.js"></script><script src="barrage.js"></script>
+<script src="space.js"></script><script src="ships.js"></script><script src="display.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>

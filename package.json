@@ -1,0 +1,12 @@
+{
+  "name": "project963-arcade",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test.cjs",
+    "start": "python3 play.py"
+  },
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "Project 963 browser arcade and local game tests"
+}

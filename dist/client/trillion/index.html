@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planet Trillion · Project963 Arcade</title>
+<meta name="description" content="One planet, a trillion pixels. Explore the globe, dig into its colorful core and meet the other miners on Team Everyone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planet Trillion · Project963 Arcade">
+<meta property="og:description" content="One shared planet. A trillion pixels. Pick a spot, invite friends and dig together. Every tap counts.">
+<meta property="og:image" content="https://project963.dpatterson032885.chatgpt.site/trillion/cover.png">
+<meta property="og:image:alt" content="A luminous pixel planet and its moon in a purple star field">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08091e"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="game.css?v=2">
+<script defer src="/visits.js?v=1"></script><script defer src="globe.js"></script><script defer src="radio.js"></script><script defer src="game.js?v=2"></script></head>
+<body>
+<header>
+<a class="back" href="/#arcade" title="Return to Arcade" aria-label="Return to Arcade"><i data-i="back"></i><span>Arcade</span></a>
+<h1><img src="icon.svg" alt=""><span id="brand" aria-label="Planet Trillion">Planet Trillion</span></h1>
+<div class="spacer"></div>
+<button id="sound" title="Music & sound" aria-label="Music and sound"><i data-i="music"></i><span class="label">Music</span></button>
+<button id="full" title="Fullscreen" aria-label="Fullscreen"><i data-i="expand"></i></button>
+<button id="help" title="How to play" aria-label="How to play"><i data-i="help"></i><span class="label">How to play</span></button>
+</header>
+<main>
+<section id="world" aria-label="Planet explorer">
+<div class="counters">
+<div><div class="cap"><i data-i="pick"></i>Mined</div><b id="mined">…</b></div>
+<div><div class="cap"><i data-i="planet"></i>Remaining</div><b id="left">…</b></div>
+<div><div class="cap"><i data-i="gem"></i>Yours</div><b id="you">0</b></div>
+</div>
+<div id="view">
+<canvas tabindex="0" id="scene" aria-label="Explore the planet. Use arrow keys to rotate or pan. Space enters the surface or digs one pixel. Escape returns to orbit."></canvas>
+<div id="hud">
+<div id="navigation"><button id="player"><i data-i="edit"></i><span>Choose name</span></button>
+<button id="devices" hidden><i data-i="devices"></i><span>Link devices</span></button>
+<button id="spot" title="Go to coordinates"><i data-i="target"></i><span id="coords"></span></button></div>
+<div id="tools"><button id="home" title="Return to first dig" aria-label="Return to first dig" hidden><i data-i="home"></i><span class="label">Home</span></button><button id="flags" title="Flags & quick travel" aria-label="Flags and quick travel"><i data-i="flag"></i><span class="label">Flags</span></button><button id="share" title="Share this spot" aria-label="Share this spot"><i data-i="share"></i><span class="label">Share</span></button></div>
+</div>
+<div id="layer" hidden><button id="geology" title="View all layers"><span id="stone"></span><span><strong id="band">Surface</strong><span id="deep"></span></span><i data-i="layers"></i></button></div>
+<div class="zoom">
+<button id="plus" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button>
+<button id="orbit" aria-label="Return to orbit" title="Return to orbit"><i data-i="planet"></i></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button>
+</div>
+<div id="intro"><button id="start" class="gold"><i data-i="pick"></i>Start mining</button><div id="hint">Drag to rotate · Tap to land</div></div>
+<div id="digbar" hidden><span id="tip" hidden>Tap a square to dig</span><button id="sky"><i data-i="planet"></i>Orbit</button><button id="mine" class="gold"><i data-i="pick"></i>Mine one</button></div>
+<div id="toast" role="status"></div>
+</div>
+</section>
+<aside id="panel">
+<div id="goal"><div class="row"><i data-i="flag"></i><h2>Team Everyone</h2><span id="state">Connecting</span></div>
+<div class="progress"><div id="meter"></div></div><div class="row small"><span>Shared goal</span><b id="goalText">…</b></div>
+</div>
+<div id="profile"><button id="alias" title="Change nickname"><span id="name"></span><i data-i="edit"></i></button><button id="squad" title="Create or join a team"><i data-i="group"></i><span>Join a team</span></button></div>
+<nav aria-label="Community"><button data-tab="chat" class="active"><i data-i="chat"></i>Chat<span id="unread" hidden></span></button><button data-tab="miners"><i data-i="signal"></i>Miners <span id="online">0</span></button><button data-tab="teams"><i data-i="group"></i>Teams</button><button id="closePanel" aria-label="Close panel"><i data-i="down"></i></button></nav>
+<section id="chat" class="sheet">
+<div id="messages" aria-label="Public chat"></div>
+<form id="say"><input id="message" placeholder="Message everyone…" maxlength="180" autocomplete="off" aria-label="Message everyone"><button aria-label="Send message" title="Send message"><i data-i="send"></i></button></form>
+</section>
+<section id="miners" class="sheet" hidden><p>Jump to a miner’s position. Activity lasts 90 seconds.</p><div class="scroll" id="crew"></div></section>
+<section id="teams" class="sheet" hidden>
+<div class="scroll">
+<div id="roster"></div>
+<div id="pickTeam">
+<form id="teamForm"><label for="teamName">Create or join a team</label>
+<div class="row"><input id="teamName" aria-label="Team name" placeholder="Enter a team name" maxlength="20" autocomplete="off" required><button class="action primary" id="teamSubmit">Go</button></div>
+<div class="warn" role="alert" id="teamWarn"></div>
+<p id="teamTip">Pick a new name or type a friend’s team name. Your first dig sets a new team’s base.</p>
+</form>
+<h3>Open teams</h3><div id="list"></div>
+</div>
+</div>
+<div id="soloRow"><button id="solo" class="action">Mine solo</button><p>All digs count for Team Everyone.</p></div>
+</section>
+<div class="privacy">Play and chat share your alias and game coordinates.</div>
+</aside>
+<div id="mobile"><button id="mobileTeams"><i data-i="group"></i><span id="mobileName">Join a team</span></button><button id="mobileCrew"><i data-i="signal"></i><span id="count">0 online</span></button><button id="mobileChat"><i data-i="chat"></i>Chat</button></div>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+</body></html>
