@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 862 160">
+<defs>
+<linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".47" stop-color="#f7fbff"/><stop offset=".5" stop-color="#cce5ff"/><stop offset="1" stop-color="#87b8ec"/></linearGradient>
+<linearGradient id="burn" x2="0" y2="1"><stop stop-color="#ffcd60"/><stop offset=".47" stop-color="#ff873c"/><stop offset=".5" stop-color="#ff672e"/><stop offset="1" stop-color="#f5311d"/></linearGradient>
+<path id="r" fill-rule="evenodd" d="M0 0H84L99 15V75L81 91 99 140H61L45 96H34V140H0ZM34 30V67H59L65 61V36L59 30Z"/>
+<g id="s"><use href="#r"/><path d="M109 0h36v140h-36zM156 0h93v31h-57v27h44v31h-44v51h-36zM256 0h100v31h-32v109h-36V31h-32z"/></g>
+<g id="b"><path fill-rule="evenodd" d="M365 0H450L465 15V55L452 67 465 79V123L448 140H365ZM400 29V55H425L430 50V34L425 29ZM400 83V111H425L430 106V88L425 83Z"/><path d="M475 0h35v103l6 6h18l6-6V0h35v120l-20 20h-60l-20-20z"/><use href="#r" x="585"/><path d="M695 140V0H730L770 74V0H804V140H770L729 67V140Z"/></g></defs>
+<g transform="translate(47 4) skewX(-17)">
+<g transform="translate(0 7)" stroke-linejoin="round" stroke="#091328" stroke-width="5"><use href="#s" fill="#1c4279"/><use href="#b" fill="#95191d"/></g>
+<use href="#s" fill="url(#silver)" stroke="#deefff" stroke-width="1.4"/><use href="#b" fill="url(#burn)" stroke="#ff9462" stroke-width="1.4"/>
+<path fill="#030a1e" d="M-2 112H79L-2 118ZM745 32H810V26Z"/>
+</g></svg>

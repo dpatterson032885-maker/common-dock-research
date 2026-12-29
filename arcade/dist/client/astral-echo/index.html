@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060817"><title>Astral Echo · Project963</title>
+<meta name="description" content="Play solo or try Convergence, a four-player pinball table for local and online matches. Ride the elevated skyway and the glass tunnel in Endless, or compete in three-puck Arcade with no clock.">
+<script defer src="/visits.js?v=1"></script><link rel="icon" href="/mark.svg">
+<style>
+@font-face{font-family:title;font-style:normal;font-weight:400;src:url(CormorantGaramond_400Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:title;font-style:italic;font-weight:400;src:url(CormorantGaramond_400Regular_Italic.ttf) format("truetype");font-display:swap}
+@font-face{font-family:ui;font-style:normal;font-weight:400;src:url(SpaceGrotesk_400Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:display;font-style:normal;font-weight:700;src:url(Jost_700Bold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:mono;font-style:normal;font-weight:400;src:url(DMMono_400Regular.ttf) format("truetype");font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#ffda93;--ice:#84f3fd;--pink:#ff93dc;--soft:#c4c6e1;--rule:#99acdf38;color-scheme:dark}
+body{margin:0;font:16px/1.36 ui,system-ui,sans-serif;background:#060719;color:#fffaf0;overscroll-behavior:none}
+#room{height:100dvh;min-height:480px;isolation:isolate;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center}
+#sky,#mist{width:100%;height:100%;position:absolute;inset:0;z-index:-2;pointer-events:none}
+#mist{background:radial-gradient(ellipse at 49% 53%,transparent 23%,#03041599 93%),linear-gradient(90deg,#10073366,#0a0c2466);z-index:-1}
+button,a{font:inherit;color:inherit;touch-action:manipulation;user-select:none;cursor:pointer}
+button{background:#171836c7;border:1px solid #727aa966;min-height:43px;padding:9px 12px;border-radius:11px;display:inline-flex;gap:8px;justify-content:center;align-items:center}
+button:hover,button:focus-visible{border-color:var(--gold);background:#2a2550}button:active,.lit{transform:translateY(1px);background:#2c4070;color:var(--ice)}
+button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+main{display:grid;width:min(100%,1530px);height:100%;padding:12px clamp(10px,3vw,72px);grid-template-columns:minmax(200px,1fr) min(49vw,calc((100dvh - 24px)*.64286)) minmax(200px,1fr);gap:clamp(16px,3.4vw,64px);align-items:center;justify-content:center}
+aside{display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,38px);width:100%;max-width:320px;height:100%}
+#port{justify-self:end}#starboard{justify-self:start}
+#table{position:relative;width:100%;max-height:100%;aspect-ratio:720/1120;align-self:center;justify-self:center;user-select:none;touch-action:none}
+#game{display:block;width:100%;height:auto;max-height:100%;touch-action:none;border-radius:5%;box-shadow:0 0 42px #4a65ff35,0 25px 65px #000b;user-select:none;-webkit-user-select:none}
+#art{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.small,.eyebrow,small,kbd{font:13px/1.35 mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.gold{color:var(--gold)}.aqua{color:var(--ice)}
+.brand{display:flex;align-items:center;gap:9px;font:13px/1 mono,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.brand svg{width:38px;height:38px;flex:none}
+h1,h2,p,ol{margin:0}h1{margin:12px 0 6px;font:400 clamp(58px,min(6.5vw,10vh),105px)/.89 title,serif;letter-spacing:-.045em;text-transform:uppercase}
+h1 span{display:block;color:var(--gold);padding-left:.4em;font-style:italic}
+.edition{margin:19px 0 0;color:#a7b6df;font:13px mono,monospace;letter-spacing:.14em}
+#readout{border-block:1px solid var(--rule);padding:clamp(11px,2.4vh,30px) 0}
+#score{display:block;font:700 clamp(38px,min(5vw,7.5vh),69px)/1.14 display,sans-serif;color:#fff;letter-spacing:.012em;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 20px #79a3ff66}
+#mult{font:bold 23px/1 display,sans-serif;color:var(--ice)}
+#lives{display:inline-flex;gap:5px;color:var(--gold);font:700 25px/1 display,sans-serif}
+#lives i{display:block;width:15px;height:15px;background:radial-gradient(#fff8d7 0 25%,#945815 30%,#ffc45c 40% 52%,#453351 60%);border-radius:100%;border:1px solid var(--gold);box-shadow:0 0 12px #ffbd695e}
+#record{color:#fff;letter-spacing:.02em}#bestLine{margin-top:9px}
+#trigger,#bigGo{background:linear-gradient(115deg,#ffeabc,#ffc56f);border-color:#fff0c9;color:#261836;font:700 18px/1.2 display,sans-serif;letter-spacing:.07em;text-transform:uppercase;min-height:58px;box-shadow:0 0 23px #ed9d4b22;position:relative;overflow:hidden;width:100%}
+#trigger{background:linear-gradient(110deg,#ffedc3,#ffc165) 0 0/var(--level,100%) 100% no-repeat,#8d89a9}
+#trigger:hover,#bigGo:hover{filter:brightness(1.1)}
+#trigger kbd{border-color:#8b562e88;color:#331d27;background:none}
+kbd{border:1px solid var(--rule);border-radius:5px;min-width:28px;text-align:center;padding:2px 6px;background:#0c1026;font:16px/1.2 ui,system-ui;display:inline-block;color:#fff}
+#keytips{font-size:14px;display:grid;gap:6px;color:var(--soft);margin-top:15px}
+#keytips span{display:flex;gap:5px}
+#controls{display:flex;gap:8px;align-items:center}
+#controls button{padding:9px;flex:1}#controls #guide{flex:2;font-size:15px}
+#soundOff{display:none}#mute.off #soundOff{display:block}#mute.off #soundOn{display:none}
+#task{position:relative;min-height:115px}
+h2{font:700 clamp(26px,2.6vw,42px)/1.13 display,sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
+#task p{color:#e6e9fa;margin:7px 0 12px;min-height:2.72em}
+#bar{height:4px;border-radius:4px;overflow:hidden;background:#8798c63e}
+#progress{width:0%;height:100%;background:var(--ice);transition:width .25s}
+#route{position:relative;display:grid;gap:clamp(6px,1.6vh,17px);list-style:none;padding:0}
+#route:before{position:absolute;left:13px;top:12px;bottom:12px;background:linear-gradient(var(--gold),#596c97);width:1px;content:''}
+#route li{position:relative;display:flex;align-items:center;gap:14px;letter-spacing:.015em;color:#a6a9c6;min-height:26px}
+#route i{display:grid;place-items:center;width:27px;height:27px;font:13px mono,monospace;color:#bac0d8;font-style:normal;border-radius:50%;background:#121632;border:1px solid #67688b}
+#route li.current{color:var(--gold)}#route li.current i{color:#2d2740;background:var(--gold);box-shadow:0 0 20px #ffc56077;border-color:#fff5c3}
+#route li.visited{color:#b0ecf8}#route li.visited i{color:var(--ice);border-color:var(--ice)}
+#finds{width:100%;justify-content:space-between;border-radius:8px;padding:13px 15px;background:#171535a8}
+#finds span:last-child{font:14px mono,monospace;color:var(--gold)}
+#mobile,#quick,#pad{display:none}
+#pause.play #stopIcon,#pause:not(.play) #playIcon{display:none}
+#return{font-size:14px;color:var(--soft);text-decoration:none}#return:hover{color:white}
+dialog{width:min(510px,94vw);max-height:90dvh;overscroll-behavior:contain;background:linear-gradient(145deg,#1e2144,#0b0d24 50%);padding:22px;border:1px solid #726c96;border-radius:20px;color:white;box-shadow:0 16px 70px #000a}
+dialog::backdrop{background:#01041bcc;backdrop-filter:blur(7px)}
+dialog h2{font-size:32px}dialog p{color:#cfd4ed;margin:12px 0;line-height:1.52}
+dialog h3{font:700 20px/1.2 display,sans-serif;color:var(--gold);margin:18px 0 8px}
+dialog .row.toggle{padding:8px 0;border-block-start:1px solid var(--rule)}.toggle button{min-width:80px;font-size:15px}
+.toggle button[aria-pressed=true]{color:var(--ice);border-color:#65cfda99}
+#close{border-radius:50%;font-size:23px;width:42px;height:42px}
+#buttons{display:flex;gap:7px;margin-top:18px;flex-wrap:wrap}#buttons button{flex:1}
+#guideText a{color:var(--ice)}
+#book section{border-top:1px solid var(--rule);padding-top:10px;color:var(--gold)}
+#book section p{font-size:15px;margin-top:4px}
+#book section.lock{color:#9398bc}
+#back{margin:15px auto 0}
+#scores,#cup{border-color:#ffa8649c;color:var(--gold);background:linear-gradient(118deg,#543d30be,#29213feb);font:700 17px/1.2 display}
+#scores{letter-spacing:.025em;width:100%;gap:12px;margin-top:10px;min-height:46px}
+#scores:hover,#cup:hover{border-color:var(--gold)}
+#cup{display:none}#scores kbd{font-size:13px;min-width:22px;background:#1711288a}
+#hall{border:1px solid #bba878aa;background:radial-gradient(ellipse at top,#2c2857,transparent 50%),linear-gradient(155deg,#141630,#070b21 73%);padding:clamp(14px,3vw,24px);max-height:94dvh;scrollbar-width:thin}
+#hall h2{margin:3px 0 2px;font-size:clamp(28px,6vw,38px)}#dismiss{width:42px;border-radius:50%;font-size:24px;line-height:1}
+#tabs{display:flex;gap:5px;background:#03081c;border-radius:11px;margin:14px 0 6px;padding:4px;border:1px solid var(--rule)}
+#tabs button{flex:1;min-height:38px;padding:6px;background:transparent;border-color:transparent;color:var(--soft);border-radius:8px}
+#tabs button[aria-pressed=true]{color:white;background:#363966;border-color:#878fe187}
+#rankNote{padding:7px 0;color:var(--ice);font:14px/1.4 ui,sans-serif;text-align:center}
+#columns,#ranks li{display:grid;grid-template-columns:12% 22% 19% 1fr;align-items:center;padding:clamp(4px,.74vh,9px) 12px}
+#columns{font-size:12px}#ranks{list-style:none;padding:0}
+#ranks li{font:clamp(15px,4.1vw,18px)/1.2 mono,monospace;border-top:1px solid var(--rule);color:#efefff}
+#ranks li span:first-child,#ranks li span:nth-child(3){color:#b6bbde;font-size:14px}
+#ranks li:nth-child(-n+3) span:first-child{color:var(--gold)}
+#ranks li:first-child,#ranks li:first-child span:first-child{color:var(--gold);text-shadow:0 0 15px #ffb86363}
+#ranks li.mine{background:#52e5e71f;box-shadow:inset 3px 0 var(--ice);color:var(--ice)}
+#ranks li span:nth-child(2){letter-spacing:.13em}#columns span:last-child,#ranks span:last-child{text-align:right}
+#statusText:not(:empty){border-block:1px solid var(--rule);padding:30px 0;text-align:center;color:#e4edff}
+#hall .footnote{font-size:14px;color:#b5bdd8;text-align:center;line-height:1.4;margin:12px 0}
+#hall .actions{display:flex;gap:8px;justify-content:center}#hall .actions button{flex:auto;min-height:46px;font:700 16px display,sans-serif}
+#hall button.primary{background:linear-gradient(130deg,#fff1b9,#ffc06c);color:#251129}#hall button.primary:disabled{opacity:.45}
+#entry{text-align:center}
+#result{padding:12px 0 0;margin-top:11px;border-top:1px solid var(--rule)}
+#finalScore{font:700 clamp(36px,10vw,54px)/1.1 display,sans-serif;color:var(--gold);text-shadow:0 0 24px #ffdc824f}
+#wheels{display:flex;gap:12px;justify-content:center;margin:18px auto}
+.dial{display:flex;flex-direction:column;gap:4px;width:clamp(66px,20vw,88px)}
+.dial button{font-size:15px;background:#13152f;color:var(--soft)}
+.dial button:nth-child(2){height:clamp(74px,11vh,108px);font:clamp(50px,15vw,70px)/1 mono,monospace;background:linear-gradient(#142343,#030b1f 49%,#1b2543 50%,#070a22 51%,#181e30);color:#ecfbff;text-shadow:0 0 12px #7ceaff75}
+.dial.selected button{color:var(--gold);border-color:#d4ae6d}
+.dial.selected button:nth-child(2){box-shadow:0 0 20px #ffb85627;text-shadow:0 0 18px #ffd7568a;outline:none}
+#warning:not(:empty){margin:12px 0;color:#ffc58b;font-size:15px}
+:root{--lamp:#84f3fd}
+#mist{transition:background-color 1.8s;background-color:color-mix(in srgb,var(--lamp) 5%,transparent)}
+#room{height:100dvh;min-height:0}
+main{display:grid;grid-template-columns:minmax(211px,clamp(220px,19.4vw,340px)) minmax(0,1fr);gap:clamp(14px,2.1vw,45px);width:min(100%,calc(125dvh + clamp(285px,23vw,460px)));max-width:2200px;height:100%;padding:clamp(8px,1.3vw,24px)}
+#port{justify-content:center;justify-self:center;gap:clamp(10px,2vh,28px);max-width:none;min-height:0}
+.brand{font-size:12px}.brand svg{height:29px;width:29px}
+h1{font-size:clamp(29px,3.04vw,52px);margin:9px 0 0;line-height:1.06;white-space:nowrap}
+h1 span{display:inline;padding:0}
+#readout{position:relative;padding:1.4vh 0}
+#deck{position:absolute;right:0;top:calc(1.4vh + 3px);font:13px/1 mono,monospace;color:var(--lamp);text-transform:uppercase}
+#score{font-size:clamp(32px,3.65vw,60px);letter-spacing:-.03em}
+#mult{margin-left:14px;margin-right:auto;font-size:19px}
+#lives{font-size:19px}#bestLine{margin-top:5px;font-size:14px}
+#table,#game{aspect-ratio:5/4;height:auto;max-height:none}
+#table{width:min(100%,calc(125dvh - 3.6vw));position:relative}#game{width:100%;border-radius:4.4% / 5.55%;box-shadow:0 0 38px #4c86ff2b,0 17px 35px #01021299}
+#waiting{position:absolute;inset:0;display:grid;place-content:center;font:20px title,serif;color:var(--gold)}
+#modePick{display:flex;align-items:stretch;gap:2px;background:#080c22;border-radius:12px;padding:3px;border:1px solid var(--rule)}
+#modePick button{border:1px solid transparent;background:transparent;flex:1;font:15px/1.16 ui,sans-serif;color:#d0d3ec;padding:6px 3px;min-height:39px;border-radius:9px;white-space:nowrap}
+#modePick #chooseArc{flex:1.6}
+#modePick button[aria-pressed=true]{color:var(--ice);background:#103044;border-color:#5dbbcb70}
+#modePick button#chooseArc[aria-pressed=true]{background:#4b362a;border-color:#e9c08a77;color:var(--gold)}
+#modePick button:hover{border-color:var(--gold)}
+#task{min-height:0}#task h2{font-size:clamp(24px,2.25vw,40px);color:#fff7e8}
+#task p{margin:0 0 8px;font-size:15px;line-height:1.25;min-height:2.5em}
+#route{display:flex;justify-content:space-between;gap:0;margin-top:-4px}
+#route li,#route i{height:23px;min-height:0;width:23px;font-size:11px}
+#route:before{top:11px;left:1px;width:98%;height:1px;background:var(--rule)}
+#route li span,#miniMode,#miniTitle,#phoneTitle,#notice{display:none}
+#trigger{min-height:clamp(45px,6vh,64px)}
+#keytips{margin-top:10px;font-size:13px;gap:4px}
+#controls,#toolsDock{width:100%}
+#controls button,#scores{padding:7px;min-height:40px}
+#return{font-size:13px}#startMode{color:var(--gold)}
+#statusText{font-size:15px}
+@media (max-height:835px){
+ #port{gap:12px}#scores{margin-top:7px}#trigger{min-height:46px}#score{font-size:39px}#task h2{font-size:26px;margin-top:5px}
+ #readout{padding:10px 0}#deck{top:13px}#task p{font-size:14px;min-height:1.25em}#keytips kbd{font-size:14px}
+ #keytips{margin-top:7px}
+}
+@media(max-height:745px){
+ #port{gap:10px}.brand,#keytips .row:nth-child(2){display:none}h1{font-size:34px;margin:0}#readout{padding:7px 0}#deck{top:10px}
+}
+@media(max-width:1050px){
+ #modePick button{font-size:14px}#score{font-size:33px}
+}
+@media(max-height:654px){
+ #keytips,#route,#return,#bestLine{display:none}#port{gap:9px}#trigger,#scores,#controls button,#modePick button{min-height:34px;padding-block:5px}#task h2{font-size:24px}
+}
+@media(max-width:900px),(max-height:540px),(orientation:portrait),(pointer:coarse){
+ #port{display:none}
+ main{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;flex-direction:column;justify-content:center;gap:clamp(8px,1.7vh,22px);width:100%;max-width:100%;margin:auto}
+ #mobile,#quick,#pad,#miniMode,#miniTitle,#notice,#phoneTitle,#table{width:min(100%,calc(125dvh - 394px),1010px);max-width:none;flex:none}
+ #mobile,#quick,#pad{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ #phoneTitle{display:block;font:clamp(29px,4.8vh,53px)/1 title,serif;text-transform:uppercase;text-align:center;letter-spacing:-.03em}
+ #phoneTitle em{color:var(--gold)}
+ #miniMode,#notice,#miniTitle{display:block;text-align:center}#miniTitle{color:var(--lamp);font:700 21px/1.15 display,sans-serif}
+ #notice{min-height:1.2em;line-height:1.2;font-size:13px;color:var(--gold)}
+ #modePick{max-width:415px;margin:auto}#modePick button{font-size:15px}
+ #mobile button{padding:6px;min-height:38px;min-width:38px}
+ #miniScore{font:700 clamp(18px,5.2vw,32px)/1.1 display,sans-serif;white-space:nowrap}
+ #miniName{font:11px/1.1 mono,monospace;color:var(--gold);white-space:nowrap}
+ #miniLeft{margin-right:auto}#miniLives{white-space:nowrap;color:var(--gold);font-size:14px}
+ #controls{gap:4px}#controls #cup{display:inline-flex}#controls #guide{flex:1}
+ #quick{justify-content:center;color:#e6f9ff;font-size:15px;text-align:center;line-height:1.18;min-height:2.36em}
+ #pad{gap:8px}#pad button{height:clamp(48px,8vh,78px);flex:1;font:700 17px/1.12 display;letter-spacing:.02em;text-transform:uppercase;touch-action:none}
+ #pad #bigGo{font-size:16px;padding:4px;flex:1.22;min-height:0}
+}
+@media(max-width:370px){
+ #mobile,#controls{gap:3px}#mobile button{min-width:32px;padding:4px}#miniName{font-size:10px}
+}
+@media (orientation:portrait) and (max-height:730px){
+ #phoneTitle,#notice{display:none}
+ main{gap:8px}#mobile,#quick,#pad,#miniMode,#miniTitle,#table{width:min(100%,calc(125dvh - 314px))}
+}
+@media(orientation:landscape) and (max-width:900px),(orientation:landscape) and (max-height:540px),(pointer:coarse) and (orientation:landscape){
+ main{width:100%;display:grid;grid-template-columns:22% minmax(0,1fr) 19%;grid-template-rows:auto auto auto auto;align-content:center;gap:9px;padding:5px 8px}
+ #table{grid-column:2;grid-row:1/5;width:min(100%,calc(125dvh - 20px));align-self:center;margin:auto}
+ #phoneTitle,#notice{display:none}
+ #mobile,#pad,#miniTitle,#quick,#miniMode{width:100%;grid-column:1}
+ #mobile{flex-wrap:wrap;grid-row:1;gap:5px}
+ #miniTools{width:100%}#miniTitle{grid-row:3;font-size:17px}#miniMode{grid-row:2}
+ #modePick button{font-size:13px;min-height:31px}#modePick{display:grid;grid-template-columns:1fr}
+ #quick{grid-row:4;font-size:13px}#miniLives{font-size:12px}#miniScore{font-size:22px}
+ #controls{gap:4px}#mobile button{min-width:0;padding:3px;min-height:32px}#controls svg{width:17px;height:17px}
+ #pad{grid-column:3;grid-row:1/5;display:grid;gap:8px}
+ #pad button,#pad #bigGo{width:100%;height:clamp(45px,15vh,80px);font-size:14px}
+}
+@media(max-height:340px){#miniTitle{display:none}main{gap:5px}#quick{font-size:12px}}
+@media (orientation:landscape) and (max-width:900px),(orientation:landscape) and (max-height:540px),(pointer:coarse) and (orientation:landscape){
+ main{grid-template-rows:auto auto auto auto minmax(50px,15vh);align-content:space-evenly}
+ #table{grid-row:1/6}
+ #pad{display:contents}
+ #pad #left,#pad #right{grid-row:5;align-self:end;width:100%}
+ #pad #left{grid-column:1}#pad #right{grid-column:3}
+ #pad #bigGo{grid-column:3;grid-row:3/5;align-self:center}
+ #miniMode{grid-row:2;grid-column:3}
+ #miniTitle{grid-row:2}#quick{grid-row:3}
+}
+@media (orientation:landscape) and (max-width:725px){
+ #modePick button{font-size:12px;white-space:normal;min-height:32px}
+ #controls button{padding:3px 1px}#controls{gap:2px}
+ #miniName{font-size:9px}#miniScore{font-size:18px}
+}
+@media(max-height:340px){#mobile{gap:2px}#miniTitle{display:none}main{gap:4px}#quick{font-size:12px}}
+#modePick #fourWay{display:flex;align-items:center;justify-content:center;padding:5px 7px;gap:5px;color:#d1bcff;background:#291e46;border:1px solid #bc98ff70;font:15px/1 ui,sans-serif;border-radius:9px;text-decoration:none}
+#fourWay svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+#modePick #fourWay:hover{background:#423060;border-color:#ffdca6}
+@media (min-width:901px) and (max-width:1360px) and (orientation:landscape){
+ #modePick button{font-size:13px;padding-inline:2px}#modePick #fourWay{padding-inline:5px;font-size:14px;gap:3px}
+}
+@media (orientation:landscape) and (max-width:900px),(orientation:landscape) and (max-height:540px),(pointer:coarse) and (orientation:landscape){
+ #modePick #fourWay{font-size:14px;min-height:29px;padding:3px 5px}
+}
+@media(max-height:360px) and (orientation:landscape){#modePick button,#modePick #fourWay{min-height:25px;padding-block:2px}#modePick{gap:0}#miniTitle{display:none}}
+</style></head>
+<body>
+<div id="room">
+<canvas id="sky" aria-hidden="true"></canvas><div id="mist"></div>
+<main>
+<aside id="port">
+ <div><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="14"/><ellipse cx="22" cy="22" rx="21" ry="8" transform="rotate(-38 22 22)"/><path fill="currentColor" d="M22 8L25 19L34 22L25 25L22 36L19 25L10 22L19 19Z"/><circle cx="37" cy="9" r="2" fill="currentColor"/></svg>Flux Puck II</div>
+ <h1>Astral <span>Echo</span></h1></div>
+<div id="deskMode"><div id="modePick"><button id="chooseEnd" aria-pressed="true">Endless</button><button id="chooseArc" aria-pressed="false">Arcade · 3 pucks</button><a id="fourWay" href="convergence/" aria-label="Play Convergence · Four players, local or online" title="Convergence · Four-player pinball"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2 20c0-9 14-9 14 0M15 5a3 3 0 0 1 0 6m2 3q5 1 5 6"/></svg>4P</a></div></div>
+ <div id="readout"><div id="deck"><span id="deckName"></span></div>
+ <div class="row"><span class="eyebrow" id="scoreLabel">Score</span><span id="mult">×1</span></div>
+ <strong id="score">0</strong>
+ <div class="row"><span class="small" id="modeName">Pucks</span><div id="lives"></div></div>
+ <div class="row" id="bestLine"><span class="small">Local best</span><b id="record">0</b></div>
+ </div>
+  <div id="task"><div class="row"><span id="n" class="small gold">Stage 1 / 7</span><span id="tally" class="small"></span></div><h2 id="title">First light</h2><p id="mission">Touch 5 lights</p><div id="bar"><div id="progress"></div></div></div>
+ <ol id="route"></ol>
+<div id="launchBox"><button id="trigger"><kbd>↑</kbd> <span id="act">Launch</span></button>
+ <button id="scores" aria-label="High scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7zM7 5H3c0 4 1 6 5 6m9-6h4c0 4-1 6-5 6M12 15v5m-5 1h10"/></svg> High scores <kbd>B</kbd></button><div id="keytips">
+ <div class="row"><span><kbd>←</kbd><kbd>→</kbd></span><b id="keylabel">Flippers</b></div>
+ <div class="row"><span><kbd>↑</kbd></span>Launch / pulse</div>
+ <div class="row"><span><kbd>↓</kbd></span>Pause / resume</div>
+ </div></div>
+ <div id="toolsDock"><div id="controls">
+ <button id="cup" aria-label="High scores" title="High scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7zM7 5H3c0 4 1 6 5 6m9-6h4c0 4-1 6-5 6M12 15v5m-5 1h10"/></svg></button><button id="mute" aria-label="Toggle audio" title="Toggle audio"><svg viewBox="0 0 24 24"><path d="M3 9h5l5-4v14l-5-4H3z"/><g id="soundOn"><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></g><g id="soundOff"><path d="m17 9 5 6m0-6-5 6"/></g></svg></button>
+ <button id="pause" title="Pause or resume" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="stopIcon" d="M8 5v14m8-14v14" stroke-width="4"/><path id="playIcon" d="m7 4 12 8-12 8z" fill="currentColor"/></svg></button>
+ <button id="guide" title="Table guide and settings" aria-label="Table guide and settings"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Guide</span></button>
+ </div></div>
+<a id="return" href="/#arcade">Project963 &nbsp; / &nbsp; Arcade</a>
+</aside>
+<div id="phoneTitle">Astral <em>Echo</em></div><div id="mobile"><div id="miniLeft"><div id="miniName">ASTRAL ECHO</div><div id="miniScore">0</div></div><span id="miniLives"></span><span id="miniTools"></span></div>
+<div id="miniMode"></div><div id="miniTitle"></div><div id="table"><div id="waiting">Opening the sky…</div>
+ <canvas id="game" width="1400" height="1120" aria-label="Astral Echo pinball. Left and right control the flippers. Up launches or sends a pulse. Down pauses or resumes."></canvas>
+</div>
+<div id="quick"></div><div id="notice"></div>
+<div id="pad"><button id="left">Left</button><button id="bigGo">Launch</button><button id="right">Right</button></div>
+</main>
+<dialog id="hall" aria-labelledby="hallTitle">
+<div class="row"><div><span class="small gold">ASTRAL ECHO &nbsp; ✦ &nbsp; ARCADE</span><h2 id="hallTitle">High scores</h2></div><button id="dismiss" aria-label="Close high scores">×</button></div>
+<section id="leaders">
+ <div id="tabs"><button id="all" aria-pressed="true">All time</button><button id="today" aria-pressed="false">Today</button><button id="classic" aria-pressed="false">Classic</button></div>
+ <div id="rankNote" role="status"></div>
+ <div id="columns" class="small"><span>#</span><span>Tag</span><span>Orbit</span><span>Score</span></div>
+ <ol id="ranks" aria-label="Top ten scores"></ol>
+ <div id="statusText" role="status"></div>
+ <p class="footnote">Top 10 · One best per tag · Today resets at midnight Eastern.</p>
+ <div class="actions"><button id="backToGame">Back to table</button><button id="bank" class="primary" hidden>Enter initials</button></div>
+</section>
+<section id="entry" hidden>
+ <div id="result"><div id="finalScore">0</div><div id="peak" class="small"></div></div>
+ <div id="wheels" role="group" aria-label="Your three initials"></div>
+ <p>Type three letters or digits, or use the arrows.<br>← → select &nbsp; · &nbsp; ↑ ↓ change &nbsp; · &nbsp; Enter posts</p>
+ <p class="footnote">Posting shares your tag, points and orbit publicly. Pick a unique tag. Matching tags share a record.</p>
+ <div id="warning" role="alert"></div>
+ <div class="actions"><button id="browse">Skip</button><button id="post" class="primary" disabled>Post score</button></div>
+</section>
+</dialog>
+<dialog id="menu" aria-labelledby="menuHead"><div class="row"><h2 id="menuHead">Table guide</h2><button id="close" aria-label="Close menu">×</button></div>
+<div id="book" hidden></div>
+<div id="confirmMode" hidden><p id="changeText"></p><div class="row"><button id="keepMode">Keep playing</button><button id="startMode"></button></div></div>
+<div id="guideText">
+ <p><a class="gold" href="convergence/">Convergence · Four-player pinball</a><br>Defend one side of the shared square. Play locally or invite friends online.</p>
+ <p><a class="gold" href="../prism-siege/">Prism Siege · Four-player corner defense</a><br>Deflect comets to protect your crystal core. Face three rivals or team up with the player opposite you.</p>
+ <p><b>Endless</b> returns the puck after every drain. Finish seven stages to open the sky. The next orbit starts on the same table with your score intact.</p>
+ <p><b>Arcade</b> gives you three pucks and no clock. Multiball uses one turn. If you lose the last puck on the table, a shield or safety net can save it. After your third unsaved drain you can post your initials. Press <b>B</b> or tap the trophy to see scores.</p>
+ <div id="buttons"><button id="arcade">Arcade</button><button id="zen">Endless</button><button id="pilot">Watch</button></div>
+ <p>Choosing a mode here starts a fresh run. Watch plays automatically. Only Arcade posts scores.</p>
+ <h3>Playing the table</h3>
+ <p>Use <b>← →</b> or tap the left or right side. Each side controls three flippers. <b>↑ or Space</b> launches or sends a magnetic pulse. Hold a flipper and pulse to aim across the table. <b>↓</b> pauses or resumes.</p>
+ <p><b>Skyway</b> lifts the puck onto the upper rail at either blue arrow. <b>Undertow</b> drops it through either violet spiral into a tunnel beneath the glass. Link the two routes with one puck within six seconds to win 19,630 points.</p>
+ <p>Hit the <b>3 · 6 · 9</b> suns to unleash multiball. Clear both banks of orange targets before they reset for another chance. Each quick flipper shot to a bumper adds 3,690 points.</p>
+ <p>Catch the green pearls. Strike the wheels five times to reverse gravity. During Starfall the star on the forehead opens into the tunnel. Dive in and hold left or right to choose your exit. Three quick hits raise your multiplier, up to ×9. On stages two through six, enough hits also advance the journey. Later orbits change the shots you need to make.</p>
+ <button id="see" style="width:100%">View discoveries</button>
+ <h3>Settings</h3>
+ <div class="row toggle"><span>Music</span><button id="musicSwitch"></button></div>
+ <div class="row toggle"><span>Sound effects</span><button id="sfxSwitch"></button></div>
+ <div class="row toggle"><span>Reduced effects</span><button id="calmSwitch"></button></div>
+ <p>Your best and discoveries stay on this device. Posting is optional. Public scores display your three-character initials, points and orbit. A run expires after 24 hours without any contact with the server. Classic holds earlier timed records.</p>
+ <p>The puck hovers in this fictional game. The coil lights beneath it show an idealized magnetic support pattern.</p>
+ <a class="gold" href="/#arcade">Project963 &nbsp; / &nbsp; Arcade</a>
+</div>
+<button id="back" hidden>Back to guide</button>
+</dialog></div>
+<img id="art" alt="" src="aurora.png"><audio id="music" loop preload="none" src="starlight.mp3"></audio>
+<script src="table.js?v=orbit3"></script>
+</body></html>

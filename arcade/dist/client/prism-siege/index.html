@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070814">
+<title>Prism Siege · Project963 Arcade</title>
+<meta name="description" content="Defend your crystal against a storm of comets. Play this four-corner arcade game solo, together on one screen or in an online room with friends.">
+<link rel="icon" href="prism.svg">
+<link rel="preload" as="image" href="eclipse.png">
+<link rel="stylesheet" href="arena.css">
+<script defer src="/visits.js?v=1"></script>
+</head>
+<body>
+<main>
+<aside>
+ <header id="heading">
+  <a href="/#arcade" id="home" title="Back to the Project963 Arcade" aria-label="Back to Arcade"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Arcade</a>
+  <h1><img src="prism.svg" alt=""><span>Prism <em>Siege</em></span></h1>
+ </header>
+ <section id="modes" aria-label="Game type"><button id="battle" aria-pressed="true">Free-for-all</button><button id="free" aria-pressed="false">2 vs 2</button></section>
+ <section id="roster">
+  <div class="small"><span id="seatTitle">Players</span><button id="all" class="text">4 local players</button></div>
+  <div id="seats"></div>
+ </section>
+ <div id="brief"><p id="tip" role="status">Guard your core. Press both keys to charge a shot that blasts through two bricks.</p></div>
+ <section id="actions">
+  <button id="primary">Launch <kbd>Space</kbd></button>
+  <button id="connect"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>Play online</span></button>
+ </section>
+ <nav id="tools">
+   <button id="guide" aria-label="How to play"><svg id="setupIcon" style="display:none" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/><circle cx="9" cy="5" r="2.5" fill="#111635"/><circle cx="16" cy="12" r="2.5" fill="#111635"/><circle cx="6" cy="19" r="2.5" fill="#111635"/></svg><svg id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2m0 3v.1"/></svg><span>How to play</span></button>
+   <button id="sound" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="quiet" d="m16 9 6 6m0-6-6 6"/></svg></button>
+   <button id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+  </nav>
+ </aside>
+ 
+ <section id="field">
+  <canvas id="board" width="1200" height="1200" aria-label="Four crystal fortresses, one per corner. Drag within your corner to aim the shield. Tap the core to boost."></canvas>
+  <div id="call" hidden></div>
+ </section>
+ <div id="thumbs"><button id="left" aria-label="Move left">←</button><button id="charge">Boost</button><button id="right" aria-label="Move right">→</button></div>
+</main>
+<dialog id="sheet">
+ <div class="top"><h2 id="title">How to play</h2><button id="close" aria-label="Close">×</button></div>
+ <div id="instructions">
+  <p><b>Guard your crystal.</b> Start at bottom left as P1. Slide the shield along its arc and deflect comets before they hit your walls. Three hits to your core knock you out. The last surviving player or team wins.</p>
+  <p><b>Steer the rebound.</b> Move as you strike or catch a comet near the tip to change its angle. Each save turns the comet your color. The center bends its path. Two more comets join the fight over time.</p>
+  <p><b>Boost.</b> Tap both direction keys together to widen your shield for 1.5 seconds. Your first return during that window pierces two bricks. The bar below your score takes 8 seconds to refill. P1 or an online guest can also press ↑.</p>
+  <p><b>Points.</b> Get 10 per save, 50 per enemy brick and 500 per enemy core hit. In 2 vs 2, P1 pairs with P3 and P2 with P4. A teammate’s shot bounces harmlessly off your fortress. Watch your own rebounds!</p>
+  <h3>One screen</h3>
+  <p>Pick seats by tapping CPU or pressing a player’s keys. Play again keeps your win tally. Setup clears it. Left and right follow the screen for all four players.</p>
+  <div class="legend"><span>P1 &nbsp; ← →</span><span>P2 &nbsp; A D</span><span>P3 &nbsp; J L</span><span>P4 &nbsp; V N</span></div>
+  <p>On touchscreens, drag inside your corner to aim and tap your crystal to boost. The bottom buttons control your own seat. On gamepads use the D-pad or shoulder buttons, A to boost and Start to launch. Mix controllers and touch if a keyboard drops simultaneous keys.</p>
+  <h3>Online rooms</h3>
+  <p>Choose local teammates first. Open Play online and invite friends into the remaining seats. The host runs the game and launches with Space. Guests always see their own corner at bottom left and use arrows, touch or the first controller.</p>
+  <p>Keep the host window visible. The computer covers vacant seats. Space pauses the game on the host. While paused, choose Setup to start over.</p>
+  <button id="reduce">Reduced effects</button>
+  <a class="back" href="/astral-echo/convergence/">Play Convergence · 4-way pinball ↗</a>
+ </div>
+ <div id="online" hidden>
+  <div id="lobby">
+   <p id="invited">Host on this screen, or enter a friend's code to join their arena.</p>
+   <div id="hostBlock"><button class="gold" id="host">Create room</button><p id="availability"></p></div>
+   <label for="code">Room code</label>
+   <div class="row"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXXX XXXX XXXX"><button id="join">Join</button></div>
+   <p class="fine">Share only with friends. Anyone with the link can play. Direct connections can expose your IP address to the host or guests. Direct play uses Cloudflare STUN. The site temporarily stores connection details, inputs and match state.</p>
+   <label class="check"><input type="checkbox" id="relay"> Use the site relay only (may add lag)</label>
+  </div>
+  <div id="invitation" hidden>
+   <div id="hostInfo"><label for="roomCode">Invite code</label>
+   <div class="row"><input readonly id="roomCode"><button id="copy">Copy link</button></div></div>
+   <p id="party"></p>
+   <div class="row"><button id="returnGame" class="gold">Back to arena</button><button id="leave">Leave room</button></div>
+  </div>
+  <p id="networkMsg" role="status"></p>
+ </div>
+ <div id="confirm" hidden><p id="question"></p><div class="row"><button id="cancel">Cancel</button><button class="gold" id="proceed">Continue</button></div></div>
+ <div id="result" hidden><p id="ending"></p><div id="ranks"></div><div class="row"><button id="again" class="gold">Play again</button><button id="setup">Setup</button></div></div>
+</dialog>
+
+<img id="nebula" src="eclipse.png" hidden alt="">
+<audio id="track" src="score.mp3" loop preload="none"></audio>
+<script src="engine.js"></script><script src="paint.js"></script><script src="/astral-echo/convergence/peer.js"></script><script src="/astral-echo/convergence/room.js?v=siege"></script><script src="play.js"></script>
+</body></html>

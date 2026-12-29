@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Vesperfall · Project 963</title>
+<meta name="theme-color" content="#070c19">
+<meta name="description" content="A chain whip, twelve lost bells and a country stitched with secret roads. A gothic action platformer.">
+<link rel="preload" href="land/title.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="crest.svg">
+</head>
+<body>
+<main id="shell">
+<div id="stage"><canvas id="world" width="1440" height="810" aria-label="Vesperfall side-scrolling adventure"></canvas></div>
+<div id="pad" hidden>
+<div class="walk"><button data-pad="left" aria-label="Move left">◀</button><button data-pad="right" aria-label="Move right">▶</button><button data-pad="down" aria-label="Crouch">▼</button></div>
+<div class="actions"><button data-pad="heal">Flask</button><button data-pad="cast">Rite</button><button data-pad="dash">Dash</button><button data-pad="lash">Whip</button><button data-pad="jump">Jump</button></div>
+<button id="use" data-pad="up">Enter</button>
+</div>
+<div id="panel"></div>
+<nav id="quick">
+<button aria-label="Map" id="map" hidden>Map</button>
+<button aria-label="Pause" id="pause" hidden>Ⅱ</button>
+<button id="sound" aria-label="Sound"></button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</nav>
+<p id="live" role="status"></p>
+</main>
+<script src="realm/levels.js"></script>
+<script src="realm/annex.js"></script>
+<script src="sprites/actors.js"></script>
+<script src="sprites/host.js"></script>
+<script src="foes/ai.js?v=cast1"></script>
+<script src="world.js?v=cast1"></script>
+<script src="input.js"></script>
+<script src="play.js?v=cast1"></script>
+<script src="lash.js?v=cast1"></script>
+<script src="skyfx.js"></script>
+<script src="masonry.js"></script>
+<script src="paint.js"></script>
+<script src="menu.js?v=cast1"></script>
+<script src="main.js"></script>
+</body></html>

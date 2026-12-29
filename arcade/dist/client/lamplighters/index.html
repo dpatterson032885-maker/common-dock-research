@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d1c">
+<title>The Last Lamplighters · Project963</title>
+<meta name="description" content="A party of four. Nine towns under an endless night. Take up a lantern in a pixel-art adventure through Vale, with turn-based battles, six evolving classes, visible equipment, 30 interiors and 36 side quests.">
+<link rel="icon" href="lamp.svg">
+<link rel="preload" as="image" href="art/cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="game.css?v=10">
+<link rel="stylesheet" href="duel.css?v=9">
+<link rel="stylesheet" href="victory.css?v=8">
+<script defer src="/visits.js?v=1"></script>
+</head>
+<body>
+<main id="game" aria-label="The Last Lamplighters">
+ <div id="cover"></div>
+ <div id="walk" hidden>
+  <div id="scene"><canvas id="world" width="1536" height="864" aria-label="Walk with the arrows or tap a path or object."></canvas><div id="labels"></div></div>
+  <div id="hud"></div><div id="foot"></div>
+  <div id="pad"><div id="arrows"><button data-dir="up" aria-label="Up">▲</button><button data-dir="left" aria-label="Left">◀</button><button data-dir="right" aria-label="Right">▶</button><button data-dir="down" aria-label="Down">▼</button></div>
+  <div id="touch"><button id="mapBtn">Map</button><button id="bagBtn">Menu</button><button id="useBtn">Act</button></div></div>
+ </div>
+ <div id="duel" hidden></div>
+ <div id="afterglow" aria-hidden="true"></div>
+ <div id="pane" hidden></div>
+ <div id="msg" role="status"></div>
+ <div id="sys"><button id="sound" title="Sound" aria-label="Sound"></button><button id="fs" title="Full screen" aria-label="Full screen"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="outward" d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/><path class="inward" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button></div>
+ <input id="import" type="file" accept="application/json,.json" hidden>
+</main>
+<script src="book.js"></script><script src="art.js?v=9"></script><script src="atlas.js?v=10"></script><script src="rules.js?v=9"></script><script src="gear.js?v=10"></script><script src="armor.js?v=10"></script><script src="wardrobe.js?v=10"></script><script src="battle-fx.js?v=10"></script><script src="panorama.js?v=7"></script><script src="creatures.js?v=7"></script><script src="battle-stage.js?v=10"></script><script src="victory.js?v=10"></script><script src="duel.js?v=10"></script><script src="locks.js"></script><script src="neighbors.js?v=9"></script><script src="hearth.js?v=10"></script><script src="game.js?v=10"></script>
+</body></html>

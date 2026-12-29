@@ -1,0 +1,51 @@
+/* Leave the fight in a pool of lantern light, then uncover the field. */
+#afterglow,.v-scene:after{position:absolute;inset:0;pointer-events:none;background:#060b1d;opacity:0;z-index:12}
+.v-scene{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#060b1d;text-align:center}
+.v-scene:after{content:"";animation:v-shade var(--length) linear forwards}
+.v-scene .d-vista{width:max(100%,154cqh);height:85%;left:50%;transform:translateX(-50%);filter:saturate(1.12)}
+.v-light,.v-party,.v-copy,#duel .v-skip{position:absolute;inset:0;width:100%;height:100%}
+.v-light{background:linear-gradient(#030919ee,#0511269c 27%,transparent 54%,#02091b42 68%,#061128 79%,#060b1d),radial-gradient(ellipse at 50% 56%,#ffba4b88,transparent 50%,#03061578)}
+.v-copy{pointer-events:none;font-family:ui,sans-serif}
+.v-seal,.v-word,.v-line,.v-recap,.v-skip span{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center}
+.v-seal{top:3%;height:8%;filter:drop-shadow(0 0 1.5cqh #ffaf4d);animation:v-seal 2.3s ease-out both}
+.v-seal img{height:100%;width:auto}
+.v-word{top:10%;height:15%;gap:2cqw;font:700 min(13.9cqh,15cqw)/1 title,serif;filter:drop-shadow(0 .4cqh 0 #6c331d) drop-shadow(0 0 1.2cqh #090313);animation:v-arrive 2.26s ease-out both}
+.v-word strong{font-weight:inherit;background:linear-gradient(#fff8da 32%,#ffe7a9 50%,#ffbd62 83%);color:#ffdf97;letter-spacing:.019em;padding:0 .09em .1em}
+@supports (background-clip:text){.v-word strong{background-clip:text;color:transparent}}
+.v-word i{position:relative;width:17cqw;height:2px;background:linear-gradient(90deg,transparent,#ffc563);margin-top:1cqh}
+.v-word i:last-child{transform:scaleX(-1)}
+.v-word i:after,.v-word i:before{content:"";position:absolute;width:.09em;aspect-ratio:1;right:0;top:50%;transform:translateY(-50%) rotate(45deg);border:1px solid #ffe4a7;background:#d47f38;box-shadow:0 0 .18em #f8a335}
+.v-word i:before{right:.2em;width:.045em;background:#ffefbf}
+.v-line{top:26%;font:clamp(11px,min(2.1cqh,2.7cqw),22px)/1.12 mono,monospace;color:#fff4d4;text-transform:uppercase;text-shadow:0 2px 4px #01030c,0 0 .5em #08051c;letter-spacing:.18em;padding-left:.18em}
+.v-recap{top:77%;margin:auto;width:fit-content;max-width:97%;gap:.85em;flex-wrap:wrap;color:#fff6e1;font-size:clamp(15px,min(3.7cqh,3.85cqw),36px);font-weight:700;text-shadow:0 2px 5px #050910;animation:v-show 2.84s both}
+.v-recap:before,.v-recap:after{content:"";position:absolute;left:50%;width:min(130%,93cqw);transform:translateX(-50%);height:1px;background:linear-gradient(90deg,transparent,#ffc868 35%,#ffe8a6 50%,#ffc868 65%,transparent)}
+.v-recap:before{top:-.43em}
+.v-recap:after{bottom:-.43em}
+.v-recap span{display:flex;align-items:center;gap:.29em;white-space:nowrap}
+.v-recap span+span:before{content:"";width:.21em;aspect-ratio:1;transform:rotate(45deg);margin-right:.53em;background:#b89059}
+.v-recap svg{width:1.05em;height:1.05em}
+#duel .v-skip{transform:none;outline-offset:-.3em}
+#duel .v-skip span{bottom:max(4%,env(safe-area-inset-bottom));color:#d3e0f2;gap:.55em;font:clamp(12px,min(2.1cqh,3.6cqw),19px) mono,monospace}
+.v-skip i{display:block;width:.5em;height:.5em;transform:rotate(45deg);background:#f5c779}
+@container (max-aspect-ratio:93/100){
+ .v-scene .d-vista{height:78%;width:130cqh}
+ .v-seal{top:9.5%;height:7.6%}
+ .v-word{top:15%;height:14%;font-size:min(12cqh,16cqw);gap:4cqw}
+ .v-line{top:29%}
+ .v-recap{top:73%;gap:.58em}
+ .v-recap span+span:before{margin-right:.29em}
+ #duel .v-skip span{bottom:max(10%,env(safe-area-inset-bottom))}
+}
+@keyframes v-shade{0%{opacity:.43}6%,94%{opacity:0}100%{opacity:1}}
+@keyframes v-arrive{0%{opacity:0;transform:translateY(2cqh) scale(.8)}15%{opacity:1;transform:scale(1.06)}26%,100%{transform:scale(1)}}
+@keyframes v-seal{0%{opacity:0;transform:translateY(-4cqh)}16%,100%{opacity:1;transform:none}}
+@keyframes v-show{0%,12%{opacity:0;transform:translateY(1.5cqh)}24%,100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .v-word strong{animation:v-gleam 1.32s 1.76s ease-out both}
+ .v-seal img{animation:v-lamp 1.52s 1.73s ease-out both}
+ @keyframes v-gleam{0%,100%{filter:brightness(1)}23%{filter:brightness(1.27) drop-shadow(0 0 1.2cqh #ffce67b0)}}
+ @keyframes v-lamp{0%,100%{transform:scale(1)}23%{transform:scale(1.12);filter:drop-shadow(0 0 1.2cqh #fff29d)}}
+}
+@media(prefers-reduced-motion:reduce){.v-word,.v-seal,.v-recap,.v-scene:after{animation:none}}
+@container(max-width:360px){.v-recap{font-size:13px;gap:.35em}.v-recap span+span:before{margin-right:.08em}}
+.v-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 823 172">
+ <defs>
+  <linearGradient id="sun" x2="0" y2="100%"><stop stop-color="white"/><stop offset=".38" stop-color="#fffbd4"/><stop offset=".46" stop-color="#ffef89"/><stop offset=".48" stop-color="#ffca24"/><stop offset=".79" stop-color="#ff9329"/><stop offset="1" stop-color="#ff5446"/></linearGradient>
+  <g id="face" fill-rule="evenodd">
+   <path d="M0 0H29V32H54V0H83V94H54V56H29V94H0Z"/>
+   <path d="M86 0H118L133 32L148 0H180L147 59V94H118V59Z"/>
+   <path d="M180 0H251L264 13V51L250 65H209V94H180ZM209 23V43H235V23Z"/>
+   <path d="M271 0H348V22H300V35H344V56H300V71H348V94H271Z"/>
+   <path d="M356 0H425L439 14V47L425 58L445 94H413L396 62H385V94H356ZM385 22V41H410V22Z"/>
+   <path d="M441 0H470L480 54L494 0H519L531 54L542 0H572L548 94H517L506 48L494 94H463Z"/>
+   <path d="M552 94L587 0H626L660 94H629L625 79H586L581 94ZM605 22L593 57H618Z"/>
+   <path d="M630 0H663L678 33L693 0H726L692 59V94H663V59Z"/>
+  </g>
+ </defs>
+ <g transform="translate(71 44) rotate(-2.8) skewX(-17)" stroke-linejoin="round">
+ <path fill="#fa1962" d="M-42 78H690V116H-79L306 110L-60 105L420 99L-69 84M433 121L688 119V125Z"/>
+ <use href="#face" transform="translate(3 11)" stroke="#170d30" stroke-width="14" fill="#230945"/>
+ <use href="#face" transform="translate(0 9)" stroke="#fa1762" stroke-width="7" fill="#fa1762"/>
+ <use href="#face" stroke="#150a2e" stroke-width="14"/>
+ <use href="#face" fill="url(#sun)" stroke="#fff8bf" stroke-width="2.6"/>
+ <path fill="#fff" d="M50 -6L54 -34L58 -6L95 0L58 3L54 28L50 3L17 0ZM536 89L539 71L542 89L562 93L542 96L539 111L536 96L516 93Z"/>
+ </g></svg>

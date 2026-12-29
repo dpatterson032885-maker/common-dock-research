@@ -1,0 +1,567 @@
+// The Last Lamplighters • Vale
+// Six guild members share two speaking lamps. All six can speak on any outing.
+const Book = (() => {
+'use strict';
+const heroes=[
+ {name:'Rowan',title:'The runner',bio:'A letter carrier in a red scarf. Knows every shortcut in Vale. Has kept one letter in his pocket for seven years.'},
+ {name:'Sable',title:'The bellfounder',bio:'Casts bells by day, sings very badly by night. Can tell which of her sister’s footsteps means trouble.'},
+ {name:'Kit',title:'The toymaker',bio:'Builds mechanical animals for children. Most of them obey the children. A few have gone into business for themselves.'},
+ {name:'Miren',title:'The tide nurse',bio:'Grew up treating sailors on a floating ward. Keeps a list of things she intends to do when no one needs her.'},
+ {name:'Oren',title:'The camp cook',bio:'Once fed a royal expedition with three onions and a convincing story. Won’t sit down until everyone has a bowl.'},
+ {name:'Vesper',title:'The night reader',bio:'Born at the royal observatory. Reads the paths of stars for a living and cheap detective novels for the endings.'}
+];
+const names={R:'Rowan',S:'Sable',K:'Kit',M:'Miren',O:'Oren',V:'Vesper'};
+const lines=s=>s.split('|').map(line=>{
+ const n=line.indexOf('~'),who=n<0?'':line.slice(0,n);
+ return {speaker:names[who]||who,text:line.slice(n+1)}
+});
+function choice(prompt,a,b){
+ return {prompt,options:[a,b].map(s=>{const [label,reply,echo]=s.split(' / ');return {label,reply:lines(reply),echo}})}
+}
+function chapter(name,hub,dungeon,boss,goal,guide,entry,floors,before,after,npcBefore,npcAfter,inn,shop,decision,lore){
+ return {name,hub,dungeon,boss,goal,entry:lines(entry),floors:floors.map(lines),before:lines(before),after:lines(after),
+ npc:{name:guide,before:lines(npcBefore),after:lines(npcAfter)},inn,shop,choice:decision,lore,quests:[]}
+}
+function quest(name,npc,dungeon,goal,give,floors,before,after,done,decision,reward,lore){
+ return {name,npc,dungeon,goal,give:lines(give),floors:floors.map(lines),before:lines(before),after:lines(after),
+ done:lines(done),choice:decision,reward:{type:reward[0],hero:reward[1],name:reward[2]},lore}
+}
+const intro=lines('In the 183rd year without daylight, Vale sent a bill for six lamp wicks to a woman long presumed dead.|The bill came back paid. One small gold coin, warm enough to melt the wax.|R~There’s writing on the edge. “To the Lamplighters’ Guild. Please deliver one morning.”|K~To whom?|R~All it says is “Everybody.”|S~Put it in the lamp. Easy now, that glass has to last us till payday.|On the floor, a thin black shape stretches away from the flame. It lifts a hand when you do.|V~A shadow. My grandmother had a drawing of one.|M~We’ll keep the twin lamp here. Whether we’re at the guild or out on the road, all six of us can speak through the glass.|O~First stop, Brindle. Someone there owes us a definition of morning.');
+const chapters=[
+chapter('A Coin Still Warm','Brindle','The Hollow Bough','The Hollow Hart','Find the coin’s maker inside the Hollow Bough.','Cobb',
+'Cobb~Keep that lamp low! The children’ll want a shadow apiece. Last week it was stilts.|R~Do you know this mark? A little house with antlers.|Cobb~That’s our mint. Look up.|A chimney rises through the crown of the village tree. Its last puff of smoke is still hanging there.|Cobb~The Hart shut the mint when the old queen died. This morning it started striking coins.',
+[
+'R~There are boot prints on the ceiling.|S~The tree fell over once. Then it had second thoughts.',
+'An old brass plate shows a hand lighting a lantern. The raised letters underneath have been worn smooth by smaller hands.|K~Light the golden lanterns. Let’s see what opens.',
+'O~That sap smells exactly like burnt toast. How do I know that?|M~You’ve had three goes at it this week.',
+'A doe made of folded paper drinks at a pool of ink. As you pass, she quietly unfolds into a tax return.',
+'V~The Hart stamped every coin in Vale. See the little cuts? Each one once bought a full hour of something called sun.',
+'The lamp gives a single hard knock. Far below the bark, something knocks back.'
+],
+'The Hollow Hart~One hour per household. Children under five ride free. No feeding the press.|R~We have a paid order for a morning.|The Hollow Hart~The account is closed. The account is closed. The account is…|Its antlers catch in the great wheel. The whole tree groans.',
+'S~The wheel’s loose. Hold him steady.|The Hart shakes a drift of copper leaves from his head. A slit in the trunk opens. For the first time, Brindle sees the color of its roofs.|The Hollow Hart~I remember her now. Rill. She worked the press. She cut nine of these marks into a penny and sent it down the river.|One mark on the coin fills with gold. The next looks like a shell.|The Hollow Hart~Try the harbor at Pel. And please tell the children I’m off duty.',
+'Cobb~You want the Hollow Bough. Light every golden lantern on a floor to open the way ahead. Mind where you leave your feet.',
+'Cobb~The children have started a shadow theater. They charge twice as much if your shadow’s in the play.',
+'Hot water, dry socks, and a strict ban on practicing the recorder after supper.',
+'You can tell the real brass by the bite marks. The Hart’s very thorough.',
+choice('The first shaft of light falls on the old press. Where should Cobb hang the mirror?',
+'Above the school / Cobb~I’ll cut a low window for the little ones. / The Brindle children invent a language of hand shadows. Three villages learn it before winter.',
+'Over the orchard / Cobb~We’ll find out what the blossom looks like before the bees do. / The first red apple goes to the Hart. He carries it on one antler for a week.'),
+[
+'Household ledger, year 1. One hour of sun issued to the widow Thim. Payment received in turnips.',
+'Junior fitters may light a lantern in pairs. Counting a cat as the second fitter is forbidden from this day forward.',
+'The roofs of Brindle are painted red to guide the returning swifts. Last confirmed swift, year 6.',
+'Under a leaf someone has drawn a doe, an inkpot and a tiny door. The doe gets bigger with every copy.',
+'At the bottom of the wage roll, in a different hand, “Why do we keep paying for something that falls on the road?”',
+'The apprentice Rill is fined a quarter penny for making a die with nine faces. A second fine for laughing.'
+]),
+chapter('The Harbor That Held Its Breath','Pel','The Salt Lung','Mother of Tides','Release the tide in the flooded grotto.','Tavi',
+'Tavi~If you see a boat overhead, duck. We’ve had high tide for eleven years and the mooring ropes are getting tired.|M~I used to swim down this street. That’s my old ward up there.|A harbor bell turns in its socket. The water around it stays perfectly still.|Tavi~Mother of Tides is holding her breath again. Find the chamber where all the shells point inward.',
+[
+'The first wave hangs like a curtain. On the other side, a fish has been watching the same spider since spring.',
+'M~Keep to the white marks. Those are my mother’s. The blue ones were mine. I was six.',
+'R~There’s a letter wedged in the coral. Addressed to Rill, keeper of the second shift.|V~The mint girl worked here too?',
+'A chorus of little voices whispers from the walls. Each is counting backward at its own slow pace.',
+'K~A pressure valve with a lullaby scratched into it.|M~“Come home, come home, I’ve saved you a chair.” They sing that at births here.',
+'M~Listen to her. That crackle at the end of the breath. She’s drowning on dry air.'
+],
+'Mother of Tides~The people on the flats haven’t reached the boats yet. If I let go, the sea will take them.|M~The flats are empty. You got everybody out.|Mother of Tides~Then why can I still hear them calling?|Ten thousand voices rush out of her shell.',
+'Miren lifts a shell to her ear and gently closes the little brass lid inside.|M~An echo trap. They were calling from eleven years ago.|The water falls in a glittering staircase. A whole street of laundry flaps itself dry.|Mother of Tides~Rill took a door from me. The second of nine. She was building a shade big enough to cover Vale.|S~The third mark’s ringing. That’s a mountain bell if I ever heard one.',
+'Tavi~Follow the shells into the Salt Lung. I’ve got all the boats tied down except the mayor’s, and he’s due for a trip.',
+'Tavi~My grandmother’s house came up with the tide. There’s a crab living in her good teapot. I’m letting him stay.',
+'We tie the beds to the floor. It’s a tradition now.',
+'These bottles have corks on both ends. One for left-handed sailors.',
+choice('There’s enough rope to fit out one boat before the tide turns.',
+'Launch the ferry / Tavi~Half the crew have cousins on the other shore. This’ll be a loud trip. / The ferry runs every dusk. On the first crossing a pair of old friends meet in the middle and forget to get off.',
+'Launch the diving boat / Tavi~I’ll ask the crab what’s worth bringing up. / Pel’s divers recover a drowned seed vault. A green fringe appears all along the salt flats.'),
+[
+'For sale, a house with sea views from every room. Buyer must supply anchor.',
+'Hospital register. Miren, born at low tide. Very loud. Her mother requests a window.',
+'To Rill. You may have my tide door. You must promise to come when I call. M.',
+'An echo trap preserves a spoken warning long after its speaker has gone. Empty weekly.',
+'The second verse reads, “Come home by the road where the stones know your feet.”',
+'A tally of boats that left the flats. All have a chalk mark beside them. All made shore.'
+]),
+chapter('Names Under Snow','Rimecross','The Deep Peal','The Buried Bell','Climb down the bell shaft and wake the stone keeper.','Noll',
+'Noll~Take a number. The mountain’s got a waiting list for an echo.|S~That’s impossible. Hello!|Somewhere underfoot a small stone clicks. Noll tears a paper ticket from a roll.|Noll~Thursday. You’ll want to be here about noon.|V~There are names on the tickets. Someone’s filing every sound in the valley.',
+[
+'The snow gives way to powdered marble. Beneath it is a narrow gauge track sized for a single iron bell.',
+'S~The clappers have been wrapped in strips of old coats. Somebody worked hard to make this place quiet.',
+'O~They brought the dead down this way. We used to tie a spoon to each pack so we could hear if the line broke.',
+'A filing drawer rattles open. Inside is a blue sliver of ice. A woman’s laugh is trapped along its edge.',
+'R~This entry reads, “Rill, third shift. Order to silence the warning bell.”|S~Look at the ink. The same pen signed twenty thousand names.',
+'From the shaft rises the sound of someone taking a breath to sing. It goes on and on.'
+],
+'The Buried Bell~State your name and the name of your next of kin.|S~Sable. My sister Enna. We need to hear the warning you were ordered to stop.|The Buried Bell~I have been given twenty thousand orders. If I disobey a single one, the mountain will hear.|S~Good.',
+'Stone fingers uncurl. A bell note rolls down every passage at once. The ice begins to speak.|Rill~The glass above the palace has cracked. Get indoors. Cover the west windows. Give me one night to mend it.|R~One night. We’ve been indoors for a hundred and eighty-three years.|The Buried Bell~And still I have no all-clear. Try the orchard of glass. They grew the first lens.|At the foot of the mountain, every waiting ticket sings.',
+'Noll~The Deep Peal runs under the town. If anyone down there offers to file your voice, ask to see their permit.',
+'Noll~I put my ear to the snow and heard my father tell that terrible joke again. I’m keeping the ticket.',
+'Extra blankets are in the old piano. No one’s had the nerve to open it lately.',
+'The axes are sharp. I keep an apology ready in case anyone wants to check.',
+choice('The thaw frees thousands of lost voices. How should Noll return them?',
+'Deliver the voices / R~I’ll need a bigger bag. / Letters made of ice arrive all over Vale. One says only, “There’s soup in the pot.” It’s played every winter.',
+'Build a listening hall / S~We’ll give the quiet ones the best seats. / Rimecross builds a hall where the living can sing beside voices older than the town.'),
+[
+'Cart 8, one bronze bell. Weight before dedication, six tons. Weight after, nine.',
+'All spare coats go to the north shaft. The miners agree to take turns being cold.',
+'A spoon found at the fork is to be left there. The returning line may need it.',
+'In winter a sound keeps almost indefinitely. In spring one must be ready to listen quickly.',
+'Petition to grant Rill one hand to sign for the valley during the emergency. Twenty thousand marks below.',
+'There is a second pull cord for the all-clear. It runs east through the roots.'
+]),
+chapter('The Fruit of Glass','Vinehush','The Green Choir','The Glass Abbot','Ask the Abbot for a cutting of the first lens.','Pip',
+'Pip~No shoes in the cloister. The floor has only just flowered.|K~Is the Abbot in?|Pip~Yes. He’s in the walls, the pear trees, most of the furniture. Do give a little wave when you sit down.|V~The great window’s full of pears. Each one has a tiny sun at its heart.',
+[
+'The cloister path slips between two panes of living glass. A beetle on the far side is as big as a carriage.',
+'O~Careful with the fruit. I once ate one of those and spent the next three weeks tasting tomorrow’s supper.',
+'At the foot of a pear tree an inscription reads, “To grow a window, bury a grain of sand with a question.”',
+'M~These cuttings are sick. They’ve got twenty different kinds of root grafted onto one trunk.',
+'V~The first lens gathered the light over Vale and sent it to the palace. They polished it every year until there was hardly any sky left outside it.',
+'Behind a curtain of leaves a pair of pruning shears opens and closes, over and over, around a single hair.'
+],
+'The Glass Abbot~The palace requires a perfect lens. I have removed every leaf with a flaw.|K~There’s one leaf left.|The Glass Abbot~Yes. Will you hold it steady?',
+'The last leaf falls. A hundred young shoots push through the floor.|Pip~Oh. He’d forgotten how to start again.|The Glass Abbot~Here is your cutting. Look through the old pear and you’ll see what cracked the sky.|A city burns beneath a single white point. Above it a thousand polished windows all lean toward the palace.|V~It was our own light. We aimed all of it at one place.|The fifth mark warms beneath your thumb. A jackal runs across the sand inside the glass.',
+'Pip~You’ll find the Abbot in the Green Choir. If the pears ask about me, I was in bed by nine.',
+'Pip~I’ve got a new job. I’m teaching the windows how to open.',
+'Please turn the pillow over in the morning. The moss needs its turn at the window.',
+'The handles keep growing. Bring them back on Fridays for a trim.',
+choice('Where will you plant the first clear seed?',
+'In the cloister / Pip~I’ll take the hinges off the gate. / On the last day of each month the cloister opens its roof and children watch a lens being born.',
+'Along the road / O~I’ll put a fence around it until the goats learn some manners. / A row of little windows grows along the road. Travelers can see the weather all the way home.'),
+[
+'Seed catalog. Pane pear, good in cold frames. Cathedral plum, allow four acres.',
+'Under the dining table is a list of tomorrow’s dishes in Oren’s handwriting.',
+'An old exercise for novices. Draw a window looking out. Then draw it from the garden.',
+'The root census records seventeen trees, then six, then one. Every count is marked “Improved.”',
+'Palace order. Angle all new windows inward. The capital must be bright enough to read by at midnight.',
+'On a dead branch the Abbot has tied a little green ribbon. Under it, a bud.'
+]),
+
+chapter('A Market for Shadows','Noonmarket','The House of Noon','Jackal of Noon','Follow the jackal through the buried sun court.','Edda',
+'Edda~Buying or selling? We pay extra for a good tall shadow. People like to sit under them.|R~How much for mine?|Edda~Keep yours. It’s still growing.|From the buried court below the stalls, the smell of hot stone rises into the dark.|V~The light that burned Vale is still down there.',
+[
+'The court is lit by a counterfeit noon. Nothing in the room casts a shadow except the four of you.',
+'K~A row of chairs facing an empty wall. I’ll bet the entertainment here is incredible.|A small black jackal darts across the plaster and bows.',
+'Edda’s price list is scratched on an urn. The shade of a cherry tree costs three times as much as a house.',
+'O~Look at the flagstones. A whole crowd stood here when the light hit. Those pale squares are where they held hands.',
+'M~This well has water right to the rim.|V~Try the other side.|From the other side it is a painting of a well, signed by a thirsty man.',
+'On a broad sheet of copper your reflections arrive half a step late. One of them is holding a door open.'
+],
+'Jackal of Noon~Come in out of the heat, little shadows. I can keep you just as you are.|R~I’d like to be a bit taller, actually.|Jackal of Noon~The last person who asked me to let her go walked straight into the fire. I still see her when I close my eyes.',
+'The jackal steps away from the wall. A woman’s shadow steps out of the copper. A little mint badge on her coat reads “Rill.”|Rill~I went in because I knew the way back. I left you here to show the others.|M~Who are you talking to?|The shadow puts its hand against yours. The fifth mark goes dark, then gold.|Rill~Good. Someone came. Take me to the foundry. I’ve got a shift to finish.',
+'Edda~The buried House of Noon still runs on its own private summer. Keep your shadows close in there.',
+'Edda~My customers have started bringing their own shade. I’m going into the cold drinks business.',
+'Beds by the hour, hammocks by the breeze. Same price either way.',
+'The sand in these jars is genuine local sand. You’d be surprised how much of the rest is imported.',
+choice('The jackal has kept a thousand shadows in copper. Where shall they stretch their legs?',
+'Over the market / Edda~I’ve always wanted to know what a cherry tree looks like. / Every stall in Noonmarket gets its own peculiar shade. The fishmonger works under an elephant.',
+'Across the dunes / R~There’s a long hot mile between here and the next well. / The caravans follow a dark ribbon across the sand. On windy days it waves at them.'),
+[
+'Register of purchased shade. Awnings, hats, parasols. At the foot, one entry crossed out. A human being.',
+'On festival days the guardian performed in exchange for sugared bones and a round of deafening applause.',
+'The cherry orchard vanished when the river turned. Its shade was stored flat between sheets of beaten copper.',
+'A glass bead is fused to the ground beside a sandal. Someone has planted a stubborn little flower there.',
+'This well was painted to make a traveler laugh. A real one was dug beside it the following year.',
+'Receipt for one shadow, returned upon request to Rill of Brindle. The signature is a paw print.'
+]),
+chapter('A Song for Stopping','Cinderstep','The Iron Basilica','The Iron Choir','Carry Rill’s shadow to the furnace and end her shift.','Fenn',
+'Fenn~Change of shift! Tin hats to the left, lunch tins to the right. If you’ve been wearing the wrong one, nobody needs to know.|Rill~Does the Choir still take its orders by song?|Fenn~It takes one order. Keep the shade shut. My grandmother sang it. So did hers.|S~We’re going to need another verse.',
+[
+'A conveyor carries carefully folded bedtime stories into the furnace. The top one is missing its last page.',
+'K~What does a shade burn for fuel?|Rill~It was built to run one night on scraps. I don’t know what they’ve been giving it since.',
+'M~These crates are marked “Childhood, ages five to seven.”|O~I’ve seen the collection carts. They said the old stories went to a library.',
+'The pipes sing in six different keys. Sable hums the seventh. For the first time in living memory, the factory misses a beat.',
+'Rill~They’ve been burning memories of daylight. That’s why the coin had to teach your hands to make a shadow.',
+'The largest furnace has a child’s drawing tacked beside its mouth. A yellow circle on four spindly legs.|K~I think that’s a dog.|Rill~I think it’s both.'
+],
+'The Iron Choir~If we stop the song, the shade will fall. If the shade falls, the city burns.|S~You can breathe between verses. Here, I’ll show you.|The Iron Choir~No rests are marked on the score.',
+'The last hammer falls. In the hush, a thousand workers hear the tiny whistle that ends a shift.|Fenn~I thought that was a kettle!|Rill~The shade’s holding on its own. Someone wedged the teeth of the wheel apart.|Inside the gear sits a crown. Its points are bent nearly flat.|O~I know that crown. We marched under it. Funny. They told us the king was wearing it.',
+'Fenn~The Iron Basilica has six throats and very little ear. You’ll have to get close to change the tune.',
+'Fenn~We’ve had our first day off. Took us half of it to get out of the line for the time clock.',
+'The beds are made of brick. The blankets are excellent. You win some.',
+'Everything here has been tested in fire. We have discontinued the wooden shields.',
+choice('A few crates of memories survived the furnace. Who should take them?',
+'The original families / O~I can still read the street names. We’ll make a list. / A hundred families wake with the same small memory. Warm stone under bare feet.',
+'The town storytellers / S~Let’s see what a good singer can do with the scraps. / Children in Cinderstep learn a hundred songs about the sun, including one in which it fetches a stick.'),
+[
+'Instructions for the emergency shade. Burn one basket of paper. Raise after one complete turn of the moon.',
+'The original furnace was small enough to carry in two hands. On display here is its one surviving handle.',
+'Donors to the great library may request a receipt. Retrieval of submitted memories has been suspended.',
+'The workers’ song has six parts. In an older copy there is a seventh line marked “For the breath.”',
+'The last person in Vale who could describe a summer afternoon gave the memory away to keep her sister warm.',
+'Lost property under the wheel. One blue mitten. One copper whistle. One crown of state.'
+]),
+chapter('The Weight of an Empty Chair','Greyward','The Empty Keep','The Vacant Throne','Find out who left the crown in the wheel.','Dell',
+'Dell~The king receives visitors on the third day of the month. We’ve been on the second for a very long time.|O~Dell? You were a page when I left.|Dell~You were a cook when you left. At least one of us has acquired a hat.|A green flame shivers in each of the keep’s windows. A hundred identical silhouettes rise to greet you.',
+[
+'The first banquet is set for eight hundred. Each plate holds a wax impression of the same meal.',
+'O~That was my recipe. The peas should be on the other side.|K~I’ll write to the sculptor.',
+'A gallery holds portraits of twelve rulers. Each face has been cut away. The empty frames all look out on a kitchen door.',
+'Rill~The queen helped me haul the shade shut. She gave me her crown when the lock broke. We laughed at how well it fit.',
+'V~The throne kept issuing orders for a hundred and eighty years. Who was sitting in it?|Dell’s hat appears over a parapet. He shakes his head.',
+'An iron key lies on a cushion beside the throne. A brass plate reads, “For the one who wishes to leave.”'
+],
+'The Vacant Throne~By decree, no morning shall be permitted until every subject is safe.|M~Who will tell you when that happens?|The Vacant Throne~I have appointed a committee to appoint a committee.|O~I’m going to have to ask you to get out of that chair.',
+'The regent comes apart in a whirl of unsigned orders. Beneath them lies a woman’s apron, patched at both knees.|Rill~She stayed in the kitchen after the fire. She knew who needed feeding. The chair went on ruling without her.|Dell~A courier brought this the day after she died. We’ve been waiting for her to open it.|A star chart falls out of the envelope. The eight brightest stars spell out a single word.|V~“Ready.” They finished the repairs.',
+'Dell~The Empty Keep accepts all visitors. I have been instructed to say nothing about departures.',
+'Dell~The calendar turned this morning. I’ve had nine birthdays and the kitchen has run out of candles.',
+'Our pillows have the royal seal. Please return it to the desk when you check out.',
+'A genuine royal warrant comes free with every purchase. Plenty where those came from.',
+choice('What should become of the great chair?',
+'Make a public bench / Dell~We’ll need a very patient carpenter. / The longest bench in Greyward stands in the palace gardens. Even the oldest page can find a seat.',
+'Leave it empty / O~Open the doors. Let them see who was giving the orders. / Once a year the children of Greyward put on a play about an empty chair. The chair gets all the best lines.'),
+[
+'Winter menu, by special request of the queen. Pea soup, thick bread, no one turned away.',
+'The model supper cost as much as a real one. A cook has written a furious note in the margin.',
+'The faces were cut out to make identity papers for the refugees. One small child was six kings on the road to Pel.',
+'An apron pattern in the queen’s own hand. The pockets are large enough for two loaves and a key.',
+'An order written seventeen days after the funeral requests that the queen attend a meeting concerning her absence.',
+'The courier tried every entrance. The kitchen door was still warm when he left.'
+]),
+chapter('An Error of One Star','Parallax','The Orrery','The Astronomer','Read the signal above the observatory.','Iri',
+'Iri~Please don’t lean on the railing. The town is balanced on a very small pin.|V~When I left, there were nine stars in the morning chart. The palace letter only shows eight.|Iri~The Astronomer keeps looking for that last one. Every time he turns the telescope, we lose another teacup.|Rill~Put the kettle on the floor. We’ll be a while.',
+[
+'The stairs wind past a little room where Vesper’s height is recorded on a doorpost. The last line is labeled “Tall enough.”',
+'V~The first eight lenses are pointed away from the palace now. If we lift the shade, their light will spread all over Vale.',
+'K~That star’s coming toward us.|A tiny brass planet rolls to a stop at your feet. A family of mice inside waves you past.',
+'The map of the sky is upside down. In the position usually occupied by the pole star there is a dark square of glass.',
+'Rill~I sent that last coin out through the hole in the roof. I never could tell where it landed.|R~How long did you wait for us?|Rill~I stopped counting when I ran out of wall.',
+'In a pool of mercury you can see the whole night sky. Eight stars above. The ninth is moving with your hands.'
+],
+'The Astronomer~One observation remains unconfirmed. Place the final star at the center of my sight.|V~You’ve been looking the wrong way. Turn around.|The Astronomer~My neck is fixed to the heavens.|K~I’ve got a very large wrench.',
+'The dragon turns its head. Reflected in one enormous eye is the lamp in your hands.|The Astronomer~Observation confirmed. There is still someone down there.|The eighth mark on the coin glows. Beneath the clouds, the sea opens around a palace of black glass.|Rill~My body is still in there. I promised to hold the last door until somebody came to take my place.|M~We’ll have a look at that door first.',
+'Iri~The Orrery measures everything in Vale except the time it takes to find a missing pair of spectacles.',
+'Iri~He’s spent an hour looking at a snail. It’s the first thing he’s seen that goes slower than a star.',
+'We tether our beds to the stars. The occasional lurch is perfectly normal.',
+'All our scales are set for the altitude. Please leave your pet planets outside.',
+choice('The Astronomer has one blank plate left. What should he draw?',
+'The streets below / V~Draw the people too. They move faster than you’d think. / For the first time Parallax has a map with every alley on it. A missing spectacles shop enjoys a sudden boom.',
+'The edge of the sky / K~Leave a margin. I’ve got some ideas about wings. / A little ship leaves Parallax on a route that ends halfway across the paper. It sends back a much larger map.'),
+[
+'Height chart. Vesper, age eight. Vesper, age nine. Vesper standing on three dictionaries.',
+'The replacement lens splits into eight moving panes. Light entering one pane must be allowed to leave another.',
+'The smallest planet in the Orrery supports seven mice and an extremely ambitious onion.',
+'Observation log. A bright object fell toward Brindle at the precise instant a forgotten bill was delivered.',
+'The first signal of readiness was sent in year 2. In year 3 the sender began using larger envelopes.',
+'Final observation required by the queen. Before returning daylight, please check that someone is home.'
+]),
+chapter('Somebody at the Door','Low Lantern','The Drowned Palace','The Last Eclipse','Reach the ninth door beneath the sea.','Fenwick',
+'Fenwick~Mind the step. The water’s been standing up straight for an hour and I don’t trust it.|A row of lamplighters’ coats hangs beside the road. Six are new. The smallest is worn through at both elbows.|Rill~I thought I’d lost that.|S~Let me mend it before we go in.',
+[
+'The sea presses its face to the windows. A whale passes overhead, its enormous eye following the lamp.',
+'R~There’s an old delivery book here. Rill sent a penny every year.|Rill~Every year I tried a different address.',
+'The palace is full of small round rooms. Each holds an ordinary object casting a long, careful shadow. A cup. A comb. A spool of blue thread.',
+'O~Someone’s been setting a place at the table every day.|M~There’s only one chair.|O~Then we’ll eat on the floor.',
+'Rill~When I pulled the door shut I was afraid I’d let go if I fell asleep. I said, “Let there be someone who can stay awake for me.”|Behind the last door, vast wings unfold.',
+'The shadow slips beneath a pair of small boots. A young woman wakes. The door has kept her just as she was on the first night.|Rill~Hello. You took your time.'
+],
+'The Last Eclipse~I held her hand through the long night. I turned the fire away. I heard every child in Vale breathe.|M~You did a good job.|The Last Eclipse~What will become of me when you open that door?|No one answers quickly enough. The wings close over the sea.',
+'The coin drops from the lamp into Rill’s open palm. Nine small doors of gold.|Rill~You were the only one who stayed with me. I couldn’t ask you to go.|The Last Eclipse~I am so tired.|O~Then sit with us a minute. There’s bread.|For a little while all that can be heard beneath the sea is the breaking of a crust.',
+'Fenwick~Follow the road to the Drowned Palace. If you see my old coat, put it on. It’ll be cold that far down.',
+'Fenwick~The tide left a line of gold along the road this morning. I’ve been out there walking it, end to end.',
+'Fall asleep to the sound of waves on the ceiling. We’re fairly sure that’s what it is.',
+'You can settle up when you get back. Make sure you come back.',
+choice('The Eclipse folds its wings. Rill waits with her hand on the latch.',
+'Give it the evenings / Rill~At dusk, come and sit on the roofs. We’ll put the kettle on. / At evening a pair of great wings passes over the roofs. People set their watches by the first cool feather.',
+'Give it the sea / Rill~There’s room enough down here to stretch out. / Sailors learn that when the waves go very still, a great creature is asleep below. They sing softly until they’re past.'),
+[
+'The last boat left with every passenger aboard. A woman on the quay held a lantern over her head until the boat vanished.',
+'Undelivered, year 1. To the Queen. Year 2. To the New Queen. Year 3. To Whoever Is Looking After Things.',
+'Undelivered, year 51. To the Person Who Finds My Comb. Year 52. To Somebody Who Likes Animals.',
+'Undelivered, year 119. To a Cook. Year 120. To Someone Who Might Sit Down with a Cook.',
+'Undelivered, year 182. To the Woman Who Mends the Lamps. Year 183. To the People Who Still Send Me Bills.',
+'On the back of the last door Rill drew a house. There are seven coats on the pegs and a very large bird asleep on the roof.'
+])
+];
+const ending=lines('Rill opens the ninth door.|For a moment nothing happens. Then the sea turns a color for which Vale has long since lost the word.|In Brindle a child drops a spoon. The sun touches its edge and, for the length of one breath, a second sun appears on the wall.|In every street, people pick up spoons.|K~How long do you think they’ll keep doing that?|S~How long have you been doing it?|K~I’ve only just got the hang of it.|Rill~May I see the bill again?|She writes “Delivered” in the little square at the bottom, crosses out the charge for six wicks and changes it to seven.|R~What do we do now? The lamps won’t need lighting for hours.|O~Breakfast.|And so, on the first morning in a hundred and eighty-three years, the Lamplighters’ Guild is late for work.');
+
+// Each expedition has three distinct scenes and a recoverable field note on every floor.
+chapters[0].quests=[
+quest('The Wolf at Number Four','Iona','Milkwood Den','Track Iona’s missing milk cart.',
+'Iona~Something with very large teeth took my milk cart. I’d like the horse back. The cart I can build again.|O~And the milk?|Iona~If you meet the teeth, tell them I’m billing by the pint.',
+['Four deep wheel ruts cross a tangle of paw prints.','M~Little bottles. Someone’s punched holes in the corks.','From beyond the bend comes the precise, indignant whimper of six very hungry mouths.'],
+'A wolf crouches behind the cart, nursing a hurt leg. Something else has followed the milk trail.',
+'The horse stands between the wolf and her pups, patiently holding a bottle by its neck.',
+'Iona~My mare’s got a family now. She expects Sundays off.',choice('Where will the family spend the winter?',
+'In Iona’s barn / Iona~I’ll warn the hens. / Six small wolves grow up convinced they’re cart horses. They make excellent deliveries.',
+'In the den / O~I’ll take the first milk run. / A warm stone path leads from Iona’s dairy to the den. The mare knows every turn.'),
+['charm',-1,'Milktooth'],['Milk run. No. 4, leave two bottles by the roots.','A tooth mark like a little moon circles the cork.','The mare’s name is Duchess. A child has written it inside six tiny collars.']),
+quest('A Key for the Rain','Jem','The Upside Well','Recover the rain key from the old well.',
+'Jem~My grandmother locked the rain away for her wedding. The key fell down the well.|K~How long ago?|Jem~I turn forty on Tuesday.',
+['Drops of rain drift upward from the stones.','K~The locks are on the inside. Very good design if you’re a bucket.','A tiny wedding party in painted tin walks around the rim of a cloud.'],
+'A thunderclap sets the little figures dancing. The key hangs on a black ribbon just beyond.',
+'The lock springs open. Forty years of rain gather politely on the doorstep.',
+'Jem~Grandmother’s out there dancing in it. Grandfather’s still looking for his boots.',choice('How shall Jem wind the rain clock?',
+'A week of rain / Jem~We can hold my birthday indoors. / The Upside Well fills so fast that Brindle holds its first indoor regatta.',
+'A shower every night / K~One click for each hour. There. / The children fall asleep to the sound of rain winding itself up for tomorrow.'),
+['charm',-1,'Cloud Key'],['Rain held by special arrangement. Please return promptly after the ceremony.','The locksmith made a little wedding suit for every hinge.','Weather debt compounds annually. Payable in puddles.']),
+quest('The Fiercest Pie','Bo','Pepper Warren','Find a dragon pepper for Bo’s rival.',
+'Bo~I need a dragon pepper delivered to my bitterest rival before the fair.|S~What’s in it?|Bo~Seeds, mostly. He won’t enter without one. I’ve been practicing my victory speech for a year.',
+['The path smells of cinnamon and danger.','O~Those little scorch marks are sneezes. Don’t touch your eyes.','An elaborate silver pie dish lies beneath the oldest pepper vine.'],
+'The last ripe pepper trembles. A pair of bright eyes opens under the dish.',
+'Oren slices the pepper in two. Each half lets out a thin whistle.',
+'Bo~He sent me his recipe. We’ve been making the exact same pie for twelve years.',choice('Who gets the second half?',
+'Give it to Bo / Bo~Two pies. One trophy. Finally. / Bo wins by one vote. His rival insists on giving the victory speech.',
+'Plant it / O~I’ll label the patch in very large letters. / A public pepper garden opens in Brindle. You can find it by ear.'),
+['charm',-1,'Fireseed'],['Pie fair rule 7. Entries must remain on the plate until judged.','An elderly dragon has scratched “Mild” beside an enormous black crater.','First prize, a lifetime supply of milk.'])
+];
+chapters[1].quests=[
+quest('Seven Years Postage Due','Nes','Dead Letter Reef','Bring Rowan’s last letter to the brass postbox.',
+'Nes~Rowan, you still carrying your brother’s letter? The reef postbox sends things out with the tide.|R~I wrote it before he sailed. We’d had a fight. I thought if I waited I could write a better one.',
+['A rusted line of postboxes leans into the tide.','R~The first page is all about whose fault it was. The second just says I missed him.','A copper flag stirs. The last box is still open.'],
+'A storm of wet envelopes pours from the box. A keeper rises through them, hungry for one more.',
+'In the quiet Rowan finds a letter from his brother. “I’ve taken the long route home. I’m sorry too.”',
+'Nes~We found a second stamp inside his letter. Enough postage for another seven years.',choice('What goes into the box?',
+'Both pages / R~He’ll know which one I meant. / A ship brings Rowan a list of corrections to page one and a pressed flower for page two.',
+'Just the second / R~The fish can argue over the rest. / Rowan’s brother comes home with the second page sewn inside his coat.'),
+['weapon',0,'The Long Way Home'],['Unclaimed. A parcel ticking steadily since last winter.','A weathered rule. No charge for an apology weighing under one ounce.','In fresh ink, “For Rowan. Please make him stop running before you hand him this.”']),
+quest('What the Nurse Ordered','Bri','The Floating Ward','Find Miren’s old list in the hospital wreck.',
+'Bri~Nurse Miren promised to try everything on a list before she turned thirty. She left it on the ward when we sank.|M~Bri, I was busy.|Bri~That was six years ago. I’m still your supervisor.',
+['A row of beds sways on long silver chains.','M~Bed three kept a pet oyster. Looks like it’s inherited the place.','A blue notebook sticks out of a cupboard marked “For Emergencies.”'],
+'The cupboard groans. A patient in the next room rings a bell that hasn’t had a cord for years.',
+'The notebook falls open. “Sleep until noon. Eat cake on a boat. Learn to whistle through two fingers.”',
+'Bri~She’s still terrible at whistling. Remarkable progress on the cake.',choice('There’s time for one before the next tide.',
+'Cake on a boat / M~We’ll need six forks. Seven if the oyster’s coming. / The Floating Ward reopens with a pastry galley. The patients begin asking for longer stays.',
+'A whistling lesson / K~You’ve got to fold your tongue like a tent. / Every ship in Pel learns to answer Miren’s spectacular two-finger salute.'),
+['weapon',3,'Blue Recess'],['Ward policy. The last slice is reserved for the night nurse.','The oyster answers to Professor. Never discuss politics in front of him.','Between the pages, a birthday card signed by forty discharged patients.']),
+quest('Thirty Feet of String','Nib','Kitefish Shoal','Untangle a fisher’s prize kitefish.',
+'Nib~I hooked a kitefish the size of my house. She’s caught in the nets and now my house is moving.|K~Is that your kitchen out there?|Nib~That was upstairs.',
+['A silver strand disappears beneath a line of doors.','The string hums a low note. Something deeper in the shoal hums in reply.','M~There are eggs caught in that knot. Work slowly.'],
+'A predator noses up to the net. Nib’s kitchen sails by, kettle shrieking.',
+'The fish lifts clear of the water with her eggs. One last thread holds the kitchen fast.',
+'Nib~It’s a nice place to make tea, wherever it ends up.',choice('What does Nib do with the last thread?',
+'Cut it / Nib~I could do with a fixed address. / A family of kitefish visits Nib’s kitchen window every year for crumbs.',
+'Take a ride / Nib~I’ve got a whole pantry. Who’s coming? / Nib opens a flying tea room. Reservations depend on the prevailing wind.'),
+['charm',-1,'Kitesilk'],['Kitefish line must be secured to a permanent fixture.','An amendment to the fishing rules excludes houses.','The smallest eggs cast shadows shaped like little sails.'])
+];
+chapters[2].quests=[
+quest('A Song in the Soles','Enna','The Tuning Fault','Find the singing stone for Enna’s new floor.',
+'Enna~My sister promised to sing at my wedding. I want to feel every note through the soles of my feet.|S~I did promise. I was hoping you’d forgotten.|Enna~I have the contract.',
+['Bare footprints in the snow stop at a sheet of stone.','S~Enna hears more through the floor than most people do through their ears. She’ll know if I mime it.','A silver seam trembles in time with the beating of your heart.'],
+'A great weight settles on the seam. Every note goes flat.',
+'Sable lifts the stone and sings a single wavering note. The whole mountain holds it for her.',
+'Enna~I did ask for just the one song. We’re on the sixth encore.',choice('What will Sable sing first?',
+'A miners’ round / S~Everyone knows it. I’ll have help by the second line. / The wedding party stamps so hard it clears a blocked pass on the far side of the mountain.',
+'Her own tune / S~It’s called “My Sister Has My Good Boots.” / Enna wears Sable’s good boots to the wedding. Their soles still hum at anniversaries.'),
+['weapon',1,'Faultsong'],['The stone remembers the last note sung above it.','A miner has requested that no one practice scales during the night shift.','Signed in soot, “One song of my sister’s choosing, in exchange for the boots.”']),
+quest('A Table for Thirteen','Lute','Spoon Pass','Collect the spoons of Oren’s lost expedition.',
+'Lute~Father went up Spoon Pass with Oren’s expedition. His spoon’s still missing.|O~I led them down the wrong fork. When I went back for them, the snow had covered the trail.',
+['An iron spoon hangs from a marker, pointing up the pass.','O~Twelve spoons. They hung one at every turn. They were showing me where to go.','Smoke curls from a hollow behind a wall of snow.'],
+'Something huge is trying to get through the snow wall from this side. Behind it someone is beating a saucepan.',
+'A door swings open. Twelve older, considerably rounder explorers stare at Oren.|Cook~We left you a trail! Come in, the dumplings are getting cold.',
+'Lute~Father brought a recipe home. I think the main ingredient is patience.',choice('The explorers ask Oren to name the pass.',
+'Keep Spoon Pass / O~It got me here eventually. / Travelers hang a spoon at every dangerous turn. On a windy night the pass sounds like a kitchen.',
+'Thirteen’s Table / O~There’s room for one more if we squeeze. / Thirteen’s Table becomes a mountain inn. The first bowl is always free.'),
+['weapon',4,'Thirteenth Spoon'],['Six left boots, seven right boots and thirteen appetites.','In the shelter book, “Found a warm spring. Staying till the snow melts.”','A later entry. “We seem to have founded a village.”']),
+quest('A Very Small Avalanche','Tusk','Pocket Glacier','Rescue the miners’ tiny snowstorm.',
+'Tusk~We keep a snowstorm in a jar to cool the drills. It got out. You’ll know her by the little red hat.|V~You put a hat on a storm?|Tusk~She gets cold.',
+['Snow falls only on the tops of your boots.','A thimble-sized drift bears the initials of every miner in the north shaft.','A tiny red hat blows out of a blue crack in the ice.'],
+'The little storm has picked a fight with the biggest creature in the glacier. She seems to be losing.',
+'The storm settles under Tusk’s hat and begins to snow contentedly down his neck.',
+'Tusk~You can tell she’s happy. My left ear’s frozen solid.',choice('Where will she spend the summer?',
+'Back at the drills / Tusk~We’ll give her the whole shed. / The drills run cool all summer. Every miner carries a small supply of red wool.',
+'On the high pass / V~She can send weather reports. / The tiniest storm in Vale grows into a fine blizzard. She still wears the hat.'),
+['charm',-1,'Hailstone Heart'],['An apprentice reports unusual weather in his tea.','The little storm prefers wool. Cotton makes her crackle.','There are tiny mittens tucked into a crevice. No one knows what they go on.'])
+];
+
+chapters[3].quests=[
+quest('The Sparrow Strike','Moss','The Brass Nest','Find out why Kit’s clockwork birds stopped flying.',
+'Moss~Your sparrows have walked off the job, Kit. We’ve got a hundred trees to pollinate and they’re all sitting in a circle.|K~I never taught them that.|Moss~They’ve taught me several new words.',
+['A trail of brass feathers spells out a very firm NO.','K~That’s my first bird. I wound her too tight and she flew straight through a window.','A petition in tiny claw marks requests one afternoon a week to build nests of no practical use.'],
+'A great shadow pounces on the assembled birds. Forty little beaks point at Kit.',
+'Kit pries the winding key out of the old sparrow. She winds herself with one foot, then pecks his thumb.',
+'Moss~They’re polishing their own beaks now. I’ve been assigned to catering.',choice('How should Kit answer the petition?',
+'Grant every Friday / K~I’ll bring the good wire. / The Friday nests of Vinehush win a medal for architecture. Kit is allowed to carry it.',
+'Let the birds set hours / K~I’ll make a clock with a perch on every hand. / The pollination shift moves to midnight. Every pear in Vinehush starts to glow.'),
+['weapon',2,'Wildwind Key'],['Serial number 001. Intended purpose, fetching dropped pins.','The sparrows have amended their purpose to “Bird.”','Minutes of the meeting. All in favor. One abstained to chase a beetle.']),
+quest('The Blank Horoscope','Ash','The Paper Garden','Recover Vesper’s sealed prediction.',
+'Ash~When she was twelve, Vesper read her own future. She sealed it in a seed and made me promise to bury it.|V~I’ve spent years trying to remember what frightened me so badly.',
+['Paper leaves turn in a wind you can’t feel.','The same sentence appears on every page. “On the last night of winter, she will fall.”','V~It’s tonight. The last night of winter is tonight.'],
+'At the foot of a steep stair the tree has grown a single sealed envelope. The ink rises up to guard it.',
+'The paper unfolds twice. “On the last night of winter, she will fall asleep halfway through a very good book.”|V~I cut the page in half to fit it in the seed.',
+'Ash~I’ve started planting the predictions sideways. More room.',choice('What will Vesper write on the other side?',
+'A detective story / V~This time the butler gets to solve it. / Vesper’s first novel grows in installments on a pear tree. The snails are three chapters ahead.',
+'A different ending / V~“She will still be awake at breakfast.” / Vesper reads all night. At dawn she writes her first prediction in pencil.'),
+['weapon',5,'Unwritten Star'],['A rolled-up receipt for one packet of paper seeds and an extraordinarily small envelope.','Every leaf ends on the same hard crease.','The gardener recommends reading to the end before pruning.']),
+quest('A Most Particular Funeral','Fia','The Root Chapel','Carry the last wish of an ancient oak.',
+'Fia~The oak left instructions for his funeral. “Something lively. Nothing with strings.” He kept the rest of the will in the chapel.|O~How did he sign?|Fia~With the whole hill.',
+['A thousand roots point toward a locked little music stand.','Under the stand, a carved acorn holds a scrap of bark. “I want to travel.”','The chapel is packed with young trees in their best mourning ribbons.'],
+'A hungry thing gnaws at the last line of the will. The saplings beat the ground in alarm.',
+'The recovered line reads, “Make me into something with wheels.”',
+'Fia~We held the funeral at a brisk trot. He’d have loved it.',choice('Which design should the carpenter follow?',
+'A traveling stage / Fia~No strings. We’ll use the drums. / The oak spends his second life on tour, carrying a troupe of dancing saplings.',
+'A book wagon / V~I know a few good road stories. / The first rolling library in Vale leaves a trail of acorns wherever it stops.'),
+['charm',-1,'Oakwheel'],['In loving memory of the east branch, lost to a particularly tall cart.','The oak never forgave the violinist who practiced beneath him for nine summers.','At the bottom of the will is a careful drawing of a wheel with square corners.'])
+];
+chapters[4].quests=[
+quest('The Mile That Ran Away','Sol','The Wandering Mile','Catch the missing stretch of the post road.',
+'Sol~A mile of road went missing last week. Rowan keeps arriving an hour early. It’s upsetting the clocks.|R~It slipped away while I was changing a bandage. I’ve never seen a road look so tired.',
+['A discarded milestone lies on its side. Someone has tucked a blanket around it.','R~I used to take this stretch twice a day. Couldn’t tell you what grew beside it.','Wild fennel. Blue poppies. A fig tree full of sleepy bats. The mile has stopped to look.'],
+'At the end of the road a toll keeper tries to force the mile back into a narrow iron reel.',
+'Rowan sits beside the road until the bats wake up. For once he leaves his watch in his bag.',
+'Sol~He’s started taking an hour for lunch. I had to buy a new clock.',choice('Where will the mile run now?',
+'Through the fig grove / R~I’ll put a bench halfway. / The post runs a little later. Every letter smells faintly of figs.',
+'Along the old route / R~On one condition. We close on Sundays. / Every seventh day a mile of road visits the sea. Rowan takes his shoes off and goes along.'),
+['armor',0,'Sunday Mantle'],['Official length of the mile, one mile. Unofficial length, depends on the heat.','The little shrine to sore feet accepts offerings of clean water.','A bat has eaten the corner of the timetable. No one has fixed it.']),
+quest('A Bed of Her Own','Lark','The Sand Hospice','Find the bed Miren ordered for herself.',
+'Lark~She paid for one bed. We sent it to her. Then a sick sailor got it. We sent another, same story. I’ve got her seventh one in storage.|M~I don’t see the problem.|Lark~You fell asleep in my shop window.',
+['An old triage book lists Miren as the attending nurse on every page.','M~I know this room. I slept standing up behind that curtain once.','A cot stands beneath a paper moon. A card on the pillow reads, “Reserved for Miren.”'],
+'The ward guardian blocks the door. A hundred call bells begin to ring. Behind you, Lark quietly rolls up her sleeves.',
+'Lark~I’ve got the bells. I had your job before you did, remember?|Miren touches the pillow and sleeps for six straight hours.',
+'Lark~The seventh bed stays right where it is. I’ve put her name on the ceiling too.',choice('Miren has a free evening. What does she ask for?',
+'Company / M~Come tell me everything I’ve missed. Start with the scandal at the bakery. / Every week the nurses of Noonmarket spend an evening together. No one is allowed to bring a chart.',
+'An early night / M~Please close the curtains on your way out. / Miren takes up sleeping late. Her students turn out to be very good at the morning rounds.'),
+['armor',3,'Quiet Hours'],['Bed 1 went to a sailor. Bed 2 to his wife. Bed 3 to the twins.','A notice pinned to the curtain. Please wake the nurse before moving the rail.','Seven receipts in a neat stack. The last is marked paid in full.']),
+quest('The Thief of Water','Doss','The Painted Cistern','Trace the vanished water beneath the market.',
+'Doss~Someone stole our water without taking the lids off the jars. The painter’s hands are wet. I want proof before I wake the watch.',
+['Blue footprints go up a wall and into a painting.','V~The painter put an entire river in here. Look at the brushstrokes. They’re running uphill.','On the far bank of the painted river a family of antelope kneels at the water’s edge.'],
+'A creature drinking at the river mouth has swollen to the size of a house. The antelope scatter.',
+'The river runs backward into the jars. On the dry canvas the antelope stand waiting.',
+'Doss~We’ve hired the painter to do a map of the aqueduct. In waterproof ink.',choice('How should Doss divide the recovered water?',
+'Fill the painted river / Doss~One jar ought to be an ocean to them. / A tiny lake appears in the cistern mural. A painted calf takes its first uncertain steps beside it.',
+'Open a real spring / K~Turn the picture sideways. See where the river starts? / A spring opens behind the mural. By summer, real antelope have found their way to it.'),
+['charm',-1,'Riverglass'],['The painter washes his brushes in the same cup every day. It has never needed refilling.','An antelope is sketched in the margin of the water accounts.','The river’s first brushstroke hides a thin seam of green stone.'])
+];
+chapters[5].quests=[
+quest('The Bell That Wouldn’t Ring','Tenn','The Cold Crucible','Find the first bell Sable ever cast.',
+'Tenn~Her father kept the cracked bell. She thought he’d melted it down.|S~It split on its first stroke. He didn’t speak to me for a month.|Tenn~He spent that month down in the crucible.',
+['A child’s handprint is pressed into the wall beside a much larger one.','S~He tried all these alloys? There must be forty casts here.','Two halves of a bell hang from opposite ends of a beam. Each has a different note written on it.'],
+'The scrap furnace lurches forward, jaws wide enough to swallow the whole beam.',
+'Tenn strikes the halves together. A third note hangs between them.|S~He could have just told me he liked it.|Tenn~He was a clever man. About bells.',
+'Tenn~Sable’s teaching the new apprentices. You can hear her cheering them on from here.',choice('Sable has one last pour.',
+'Join the two halves / S~Leave the seam bright. I want to see it. / A silver line runs down the town bell. Every apprentice learns the story of the first strike.',
+'Cast two stands / S~Enna and I can ring them together. / The halves of Sable’s bell stand on opposite sides of town. At noon a third note meets in the square.'),
+['armor',1,'The Third Note'],['Trial 1. Too brittle. Trial 2. Too soft. Trial 3. Daughter has gone to bed angry.','Trial 39. Stop trying to hide the split.','Trial 40. Bring Enna. She should feel this through the floor.']),
+quest('The Cook’s Share','Rue','The Cinder Kitchen','Retrieve Oren’s bowl from the kitchen vault.',
+'Rue~Oren gave his last ration away on the march. They hung his empty bowl in the kitchen like a medal.|O~Don’t send anyone after that old thing.|Rue~He nearly died. Now the apprentices are trying to earn one.',
+['A row of spotless bowls stretches into the smoke.','O~I used to say a good cook eats last. I was very proud of that line.','A small apprentice stands on a crate, reaching for a hook beside Oren’s bowl.'],
+'The keeper of the vault raises its ladle. The apprentice ducks. Oren steps between them.',
+'Oren takes down his bowl, fills it twice and sits on the crate beside the apprentice.|O~Here’s how we’ll do supper from now on.',
+'Rue~We’ve retired the empty bowl award. Applications to the kitchen have doubled.',choice('What goes on the hooks instead?',
+'A dinner bell / O~When it rings, everyone sits down together. / The sound of the kitchen bell empties the foundry in less than a minute.',
+'Extra spoons / O~If a hungry stranger comes by, pull up a chair. / By winter every hook holds a spoon from another town. Most come back with recipes.'),
+['armor',4,'Hearthkeeper'],['Ration 13, reassigned at the cook’s request.','Three apprentices have failed their lifting test this month. The steward recommends larger breakfasts.','A small drawing on the crate shows a table with a place for the cook.']),
+quest('Six Minutes to Spare','Pell','The Minute Mill','Recover six stolen minutes from the time clock.',
+'Pell~I clock out at six. My daughter’s train leaves at six. Somebody’s been skimming a minute a day off my card.|K~How many do you need?|Pell~Six. I’ve timed the run.',
+['A minute rolls across the floor. For one bright instant you can smell somebody else’s coffee.','The clock sorts the minutes into work, sleep and an overflowing bin marked “Other.”','Pell’s name is stamped on a box containing exactly six gold teeth.'],
+'The clock’s keeper bares its gears. In a mirror Pell’s daughter steps aboard the train.',
+'The six teeth drop into place. On the platform a small girl turns to look down the road.',
+'Pell~She wanted me to know she’d packed two coats. You should’ve seen the size of that bag.',choice('How will you give Pell the time?',
+'Wind back the train / K~Everyone gets six more minutes on the platform. / Three people catch the late train. One gets off again after a very good kiss.',
+'Let the shift out early / Pell~Race you to the station! / The end-of-shift whistle blows six minutes early each evening. They call it the goodbye bell.'),
+['charm',-1,'Borrowed Minute'],['One lost minute reported. Claim refused on grounds that the paperwork takes two.','A girl has written “I’ll wave from the left side” on a time card.','For emergency adjustments, turn the small brass wheel toward the station.'])
+];
+
+chapters[6].quests=[
+quest('The Tin Knight’s Day Off','Uma','The Toy Armory','Find the little knight Kit made for the crown.',
+'Uma~The tin knight’s been guarding an empty cradle for twenty years. His feet have worn through the floor.|K~I built him to protect a baby. He was supposed to stop when she could walk.|Uma~She got a job in the stables. You’re looking at her.',
+['A groove in the stone runs exactly twelve paces each way.','Kit finds a scrap of the knight’s orders. “Keep watch until she no longer needs you.”','K~Ah. How’s he supposed to know? I didn’t give him ears.'],
+'Something larger than a toy stirs in the cradle. The knight draws a sword the size of a pin.',
+'Uma lifts the knight and salutes him. For the first time in twenty years, the little sword slides home.',
+'Uma~He’s getting used to his new ears. He loves the sound of rain.',choice('Kit has enough tin left for one more gift.',
+'A horse of his own / Uma~I’ll teach him to ride. / On the first fine morning of spring a tin knight rides out of Greyward on a very loud horse.',
+'A second little knight / K~I’ll leave the orders blank. / Two tin knights go fishing every Thursday. Once, to their astonishment, they catch a spoon.'),
+['armor',2,'Off-Duty Tin'],['Invoice, one nursery guard and a lifetime supply of polish.','Height of cradle rail above present floor, twelve feet.','In a child’s handwriting, “When I’m big, I’ll look after you.”']),
+quest('The Thirteenth Portrait','Linn','The Portrait Vault','Find the portrait that follows Vesper.',
+'Linn~There’s a picture of Vesper in the sealed vault. It was painted a century before she was born.|V~Every few years a copy turns up at the observatory. I’ve stopped opening them.',
+['Portraits of night readers line the hall. All wear the same silver crescent.','V~My mother wore that pin. Her mother too. We all got it the day we came to work.','A girl steps out of a painting and tries to hand Vesper a very heavy frame.'],
+'The frame swings shut like a trap. The painted girl reaches through the bars.',
+'Vesper turns the frame around. The canvas is a mirror. A little plaque reads, “Our next royal astronomer.”',
+'Linn~She came back to sit for a real portrait. Took the whole afternoon deciding what to do with her hands.',choice('How shall Linn paint her?',
+'With a book / V~Make the title legible. I want my next reader to find out who did it. / The portrait gallery acquires a lending shelf. Vesper’s book is never in.',
+'With her mother / V~We can share the crescent. Put it between us. / The new portrait shows two women laughing so hard the artist has had to start over twice.'),
+['armor',5,'Mirrorfall'],['The crown commissions one portrait to serve all future appointments.','Instructions for a royal sitting. Keep still, keep silent and keep your questions until the end.','Someone has drawn a mustache on the inside of the glass.']),
+quest('The Ghost on the Payroll','Clove','The Wage Crypt','Find the palace ghost who still collects wages.',
+'Clove~Someone dead keeps cashing my grandfather’s paychecks. If it’s him, tell him he’s missed nine family dinners.|R~And if it’s a thief?|Clove~Tell them it’s their turn to bring dessert.',
+['Small wet footprints cross the dusty vault.','Bundles of pay slips are tied with lace from a child’s shoe.','O~Every payment went straight to the kitchen. The order’s for a hundred tiny loaves.'],
+'An old baker’s ghost stands between the pantry and a ravenous intruder. Behind him a hundred frightened mice huddle together.',
+'Clove~Grandfather? You always said you had mouths to feed.|Baker~Thought you’d say I’d gone soft.',
+'Clove~He’s coming to dinner on Sunday. I’ve told the cat.',choice('How shall the mice pay for their board?',
+'Deliver medicines / M~They can reach places my cart can’t. / The mice of Greyward carry remedies through the walls. At every sickbed someone leaves a crumb.',
+'Repair the tapestries / Clove~Grandfather’s good with a needle too. / The old battle tapestries return to the keep. A small embroidered mouse wins every war.'),
+['charm',-1,'Silver Crumb'],['Wages due to the deputy baker. One silver penny and all the heels of bread.','Additional order, one hundred loaves. No raisins, by popular request.','A family invitation folded into a paper chef’s hat.'])
+];
+chapters[7].quests=[
+quest('The Last Dark Place','Beryl','The Unlit Dome','Help Beryl save a patch of night.',
+'Beryl~Everyone wants the sun back. Sensible enough. But my little moths only hatch in the dark. Will you find the dome’s old curtain?',
+['A faint dusting of silver wings marks the floor.','V~These moths carry the pollen of the night pears. The pears feed half the coast.','The dome’s velvet curtain has been sewn into a great dark cocoon.'],
+'A hunter circles the cocoon. Each pass loosens a thread.',
+'The threads give way. Ten thousand moths settle on the inside of the dome, a second sky trembling just above your heads.',
+'Beryl~The smallest one followed me home. I’ve named him Thunder.',choice('Where should the dome open at dusk?',
+'Toward the orchards / Beryl~I’ll tell the growers to put their lamps out. / A pale river of wings pours through the night orchards. The trees bear twice in one year.',
+'Toward the city / V~We’ll plant night pears on every balcony. / The people of Parallax learn to leave one window dark. By spring every balcony smells of pears.'),
+['charm',-1,'Velvet Moon'],['Hatching season begins at the first hour without lamps.','One moth can visit a thousand blossoms before the moon moves a finger’s width.','On the edge of the curtain, a tiny embroidered storm cloud.']),
+quest('The Comet’s Tailor','Finch','The Silver Loom','Find a loose thread at the end of a comet.',
+'Finch~A comet comes through here once every eighty years. Last time I hemmed her tail too short. I’ve got one chance to put it right.|S~How old were you then?|Finch~Four. They really shouldn’t have given me scissors.',
+['A glint of thread stitches two distant rooftops together.','K~All these shooting stars are pins. Watch your step.','Finch’s old scissors drift in a pool of starlight. Someone has tied a ribbon around the handles.'],
+'A snarl of living thread tightens around the last free end of the comet’s tail.',
+'The comet turns. Sewn along her hem in tiny silver letters is a message. “I liked it short. I could see where I was going.”',
+'Finch~I’ve put the scissors away. Eighty years and I never thought to ask.',choice('The comet has brought Finch a present. What should he make from it?',
+'A traveling coat / Finch~I’ve only ever seen the sky from here. / A tailor in a coat of stars is seen boarding the ferry at Pel with a great many suitcases.',
+'A kite / K~I’ll take the string. You run. / Every clear night a little silver kite follows the comet until she’s out of sight.'),
+['charm',-1,'Meteor Pin'],['Fitting appointment, the fourth bell of the eighty-first year. Allow a margin of several days.','Young Finch has been asked to refrain from running with scissors at orbital speed.','One comet’s tail, taken up three inches. No complaints recorded.']),
+quest('A Star Called Puddle','Minn','The Lower Sky','Locate the star only Minn can see.',
+'Minn~There’s a star in my puddle. It isn’t on any chart. The council says I can name it if I prove it’s up there.|V~Show me the puddle.|Minn~You’re standing in it.',
+['A bright speck moves under the water. The sky above stays still.','A staircase descends into an upside-down copy of Parallax. The stars swim in slow circles.','M~That one has fins. I think we’ve discovered a very small fish.'],
+'A hungry shape surges up from the dark. Minn holds out a jam jar.',
+'Inside the jar a fish blinks once. Directly overhead an uncharted point of light blinks back.',
+'Minn~The council sent two forms. One for a star, one for a pet license.',choice('What should Minn name them?',
+'Both Puddle / Minn~They’re never in the same room. It’ll be fine. / Puddle appears on the star chart twice a year, when its namesake turns over in its sleep.',
+'Puddle and Sky / V~Which one’s which?|Minn~We’ll ask them. / The star called Puddle watches over a fish called Sky. Every child in Parallax knows how to find both.'),
+['charm',-1,'Minnow Star'],['An astronomer once discovered a new moon on his spectacles. The council has been cautious ever since.','The lower sky is four inches deep at its deepest point. Take a very small boat.','A damp application for the naming of a celestial object. Species, undecided.'])
+];
+chapters[8].quests=[
+quest('The Other Hundred Pennies','Rel','The Coin Garden','Follow the trail of Rill’s undelivered pennies.',
+'Rel~I dredged up a handful of gold coins. Each one has a name and a little house on it. There’s a whole garden of them under the pier.|R~They’re warm. Just like the first one.',
+['A gold stem pushes up through the sand. At its tip a copper leaf is slowly unfolding.','R~This one’s addressed to a cook. This one to a dog. She really was trying everybody.','At the center of the garden, a nest holds a single coin without an address.'],
+'Something stirs in the gold. Every coin turns on its edge at once.',
+'The blank coin rolls into your palm. For an instant you can feel the pressure of a hand on the other side.',
+'Rel~The garden keeps growing. People come down to leave messages of their own.',choice('Who will receive the blank coin?',
+'Rill / R~“We got your letter.” That ought to fit. / Rill keeps a penny in her pocket. On difficult days she runs her thumb over four small words.',
+'The next finder / R~Let’s leave the address blank. / A coin washes up on a distant shore. A child turns it over and starts looking for a lamp.'),
+['charm',-1,'Return Address'],['Year 37. To the Dog Who Waits by the Water.','Year 93. To the Person Who Can Mend a Very Large Door.','The last coin is perfectly smooth. Even the edges are soft.']),
+quest('One Room Above the Sea','Arlo','The Inverted Inn','Find the last guest in a flooded inn.',
+'Arlo~My inn sank during the fire. There’s still a light on in the attic. Whoever’s up there has been waiting a very long time for a towel.',
+['An upside-down chandelier grows little white shells.','The guest book is open at a single entry. “Checking in until the end of the rain.”','A damp towel hangs beside a door with a hand-painted sun on it.'],
+'A shadow claws at the attic door. From the other side someone very politely asks it to stop.',
+'A child made of rain opens the door. She’s been keeping a little flame alive in a cup.|Rain child~Will it go out if I go home?|M~I’ll take it from here.',
+'Arlo~She left me an enormous tip. We’ve got enough fresh water to last a year.',choice('Who will keep the flame?',
+'The innkeeper / Arlo~I’ll leave it in the window. She’ll know where we are. / The new inn at Low Lantern keeps a dry room ready for every passing shower.',
+'The tide nurse / M~Every ward needs a night-light. / A tiny flame in a blue cup burns beside the youngest patient in Pel. It smells of rain.'),
+['charm',-1,'Raincoat Pearl'],['Check-in ledger. No luggage. No shoes. Very wet.','A housekeeping note asks for an extra towel and the smallest cup in the building.','The child has drawn a different sun for every day of her stay.']),
+quest('A Place for Seven','Wick','The Wick Cellar','Find the seventh lamp at the bottom of the guild store.',
+'Wick~The old guild ordered seven lamps. Six were delivered. The last one’s still down there in its packing straw.|K~Who ordered them?|Wick~You did. All six signatures. The ink’s still wet.',
+['On a shelf are six small tools. A pen. A tuning fork. A key. A cup. A spoon. A piece of chalk.','The delivery slip is dated tomorrow. Beneath the names is a little drawing of a house with a bird asleep on its roof.','A glass lamp sits in a nest of straw. Someone inside is trying to light it.'],
+'The glass darkens. Six long shadows pull themselves free of the twin lamps. They seem as startled as you are.',
+'The shadows settle back into place. The seventh lamp is empty and warm.|Wick~A good lamp. Who shall I put down as the keeper?',
+'Wick~Funny thing. I just checked the order again. Now it says eight.',choice('Whose name belongs on the seventh lamp?',
+'Rill of Brindle / S~Make the letters good and deep. She’s earned them. / On her first shift Rill takes the longest route in Vale. By the end of it, every window has a light.',
+'Leave a space / O~Set it on the step. Someone will come along. / The seventh lamp changes hands every evening. By midsummer no one can remember whose turn it is, and every street is lit.'),
+['charm',-1,'The Seventh Wick'],['An order written in six hands. “One more, please.”','On the reverse of the slip, seven thumbprints in lampblack.','A penciled note inside the crate. “If you find this one taken, ask for another.”'])
+];
+function epilogue(choices=[],sideChoices=[]){
+ const out=[];
+ const add=(name,c,n)=>{if(n===0||n===1)out.push({speaker:name,text:c.options[n].echo})};
+ chapters.forEach((ch,i)=>{
+  add(ch.hub,ch.choice,choices[i]);
+  ch.quests.forEach((q,j)=>add(q.name,q.choice,sideChoices[3*i+j]));
+ });
+ return out;
+}
+// Fold each town's fifteen pages together to find a conversation in the margins.
+const margins=[
+ ['How to catch a shadow','The backs of fifteen pages make a child’s tracing of a hand. A much larger hand has been drawn around it.|K~Give me your hand, Oren.|O~I’m using it.|A moment later a rabbit appears on the wall. It has a bent ear and suspiciously large knuckles.|K~How did you know how to do that?|O~At home we called it making the dough listen. I always thought it was just a funny thing my father did with his hands.'],
+ ['Pilots','The pencil line on the back makes a map of the harbor. It leads straight into a bedroom.|M~It’s the tide ward. That was my bed.|S~All these ship names. Was this yours?|M~The captains used to come in after a wreck. Sometimes they couldn’t say anything. I’d give them a pencil and let them take me around the world.|R~There’s an island here shaped like a teapot.|M~Turn it round. That’s my kettle.'],
+ ['A day off','S~Quiet. Someone’s written music under the signatures.|Sable taps the brass rim of the lamp with a spoon. A gentle, uneven tune slips out.|V~It’s the same seven bars over and over. Why does it stop there?|S~There’s something in the margin. “On the eighth bar, listen for the mountain.”|They sit together in silence for a while. In the distance a small avalanche plays the eighth bar, rather late.'],
+ ['The wild room','In the margins someone has drawn a room with vines growing across the desk. At each window sits a mechanical bird.|K~I built those. Look at the feet. I always put an extra toe on.|M~The invoice says you were paid for twelve. I count thirteen.|K~One of them learned to make a friend.|From the paired lamp comes the sound of a tiny file on tin. Kit sits quite still, trying very hard to look casual.'],
+ ['Six miles of night','A record of deliveries runs up one edge. Every few lines a small, careful hand has drawn a cup.|R~I took this road in my first year. Six miles between houses. That cup meant the old gentleman wanted me to come in for tea.|V~He sent a letter to himself every Tuesday.|R~Yes.|V~When did you work it out?|R~About a month before I started carrying biscuits.'],
+ ['The counting song','The work song fills the page. Beneath it in several hands runs another song, half as fast.|S~Try it. I’ll take the top.|They sing. When the first tune draws breath the second carries the note. Neither tune seems to end.|O~No wonder they never heard the whistle.|S~Here. At the bottom. “For use on the walk home.”|This time they sing with their boots on. The tune ends exactly at the inn.'],
+ ['A good set of pockets','A paper pattern for an apron lies across the table. The left pocket is twice the size of the right.|O~That’s sensible. Loaf on the left. Knife on the right.|M~And the third pocket? Just inside, over the heart.|A very old shopping list slides out of a fold. On the back, in a hand familiar from a hundred royal decrees, a recipe for burnt toast.|O~Oh, thank goodness. I’ve been doing it right.'],
+ ['An error of one','V~The chart is wrong. There’s a star between the two lanterns of the Plough. There never was a star there.|A pinhole in the paper shines a little circle on Vesper’s palm.|K~Hold it up. There’s a name under it.|V~My mother’s handwriting. “Vesper, age seven. Insists on being the one who waves back.”|On the far side of the glass, five hands wave.'],
+ ['The kitchen window','The last sheet completes a drawing of a kitchen window. At the table someone has sketched a little girl with her back to the sea.|R~We’ve been looking at these the wrong way round.|He lifts the bundle to the lamp and turns it over. The girl sits on the far side of the window. Every face at the table is looking out at her.|M~Pull up another chair.|O~I already did.']
+].map(([name,script])=>({name,script:lines(script)}));
+const breakfast=lines('On their first day off, the guild receives twenty-seven parcels. Every last one is addressed to Everybody.|K~Who ordered six left boots?|O~Put them next to the six right ones. Watch the pie.|A rain key turns. Somebody opens a window. Far off, a bell rings once and a dog answers it very badly.|S~That’s a wolf.|On the sill stands the seventh lamp, cold in the morning air. For once nobody reaches for a match.|Rill~Can you fix it?|M~Come here. Sit where I’m sitting.|From Miren’s chair the lamp is blazing. Rill moves her head a little way to the left. The flame disappears.|Rill~It’s the window across the street.|V~Look at the next one.|All along the narrow street someone has set a lamp in a window. Each holds a tiny piece of the morning from the house opposite.|Rill sits in six different chairs. Then she goes outside and tries the view from the other side of the glass.|O~If anyone sees her, tell her breakfast is ready.');
+
+return {heroes,intro,chapters,ending,epilogue,margins,breakfast};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Book;
